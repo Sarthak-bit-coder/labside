@@ -1,0 +1,17 @@
+.watch { background: var(--tint); border: 2px solid var(--teal); border-radius: 8px; padding: clamp(1rem, 3vw, 1.75rem); margin-block: 2rem; }
+.watch h2 { font-size: 1.75rem; }
+.columns { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; }
+.view { position: relative; flex: 1 1 15rem; min-width: 0; }
+.view video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: fill; background: var(--ink); border: 2px solid var(--ink); border-radius: 8px; }
+.square { position: absolute; left: 42%; top: 40%; width: 16%; height: 20%; border: 4px dashed #fff; outline: 3px solid #000; }
+.readout { flex: 1.4 1 16rem; min-width: 0; }
+.status { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; font-weight: 700; margin: 0; }
+.status::first-letter, .colors::first-letter { text-transform: uppercase; }
+.colors { font-size: 1.5rem; }
+.readout progress { appearance: none; display: block; width: 100%; height: 1.75rem; margin-bottom: 1.25rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); overflow: hidden; }
+.readout progress::-webkit-progress-bar { background: var(--paper); }
+.readout progress::-webkit-progress-value { background: var(--teal); }
+.readout progress::-moz-progress-bar { background: var(--teal); }
+.readout label { display: block; margin-top: 1.25rem; }
+.readout input { width: 100%; height: 2.75rem; }
+.beaker { display: block; width: 100%; max-width: 40rem; height: auto; border: 2px solid var(--ink); border-radius: 8px; }

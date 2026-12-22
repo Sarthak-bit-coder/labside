@@ -1,8 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { noProblems } from "./helpers";
 import { readFileSync } from "node:fs";
 
-const noProblems = async (page: Page) => expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 const noSidewaysScroll = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 const press = async (page: Page, name: string | RegExp) => {

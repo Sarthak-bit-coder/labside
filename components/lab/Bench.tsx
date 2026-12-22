@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Timer } from "@/components/ui/Timer";
+import { ColorWatch } from "@/components/watch/ColorWatch";
+import { colorTarget } from "@/lib/color/names";
 import type { CheckedGuide } from "@/lib/guide/checks";
 import { usePrefs } from "@/lib/prefs";
 import { labRecord } from "@/lib/record";
@@ -37,7 +39,9 @@ export function Bench(props: Props) {
 function Steps({ guide, setGuide, onBack }: Props) {
   const prefs = usePrefs();
   const [index, setIndex] = useState(0);
+  const [watching, setWatching] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const watchButton = useRef<HTMLButtonElement>(null);
   const step = guide.steps.at(index);
   const spoken = step
     ? [...step.warnings.map((w) => `Safety: ${w}`), `Step ${index + 1}. ${step.instruction}`].join(" ")
@@ -51,6 +55,10 @@ function Steps({ guide, setGuide, onBack }: Props) {
     return stopSpeaking;
   }, [index]);
 
+  function go(to: number) {
+    setWatching(false);
+    setIndex(to);
+  }
   function repeat() {
     heading.current?.focus();
     if (prefs.readAloud) speak(spoken);
@@ -78,6 +86,8 @@ function Steps({ guide, setGuide, onBack }: Props) {
   // Match on a material's last word ("three clear cups" is used when a step says "cup").
   const materials = guide.materials.filter((m) => step.instruction.toLowerCase().includes(m.toLowerCase().replace(/^(one|two|three|four|five|six) (clear )?|s$/g, "")));
   const change = step.expectedChange;
+  // Bubbles and solids have no color to measure, and unknown color words have no target.
+  const canWatch = change && (change.kind === "color" || change.kind === "cloudiness") && colorTarget(change.to);
   return (
     <>
       <h1 className={styles.benchTitle}>Bench mode: step {index + 1} of {guide.steps.length}</h1>
@@ -95,11 +105,20 @@ function Steps({ guide, setGuide, onBack }: Props) {
           {change && prefs.words && <p>Change to watch for: {change.from} to {change.to}</p>}
         </div>
       </div>
+      {canWatch && !watching && (
+        <p><button type="button" ref={watchButton} className="button secondary" onClick={() => setWatching(true)}>Watch for this color</button></p>
+      )}
+      {canWatch && watching && (
+        <ColorWatch from={change.from} to={change.to} onClose={() => {
+          setWatching(false);
+          setTimeout(() => watchButton.current?.focus());
+        }} />
+      )}
       {step.timerSeconds && <Timer key={index} seconds={step.timerSeconds} extraTime={prefs.extraTime} />}
       <div className={styles.benchButtons}>
-        <button type="button" className="button secondary" onClick={() => (index ? setIndex(index - 1) : onBack())}>Back</button>
+        <button type="button" className="button secondary" onClick={() => (index ? go(index - 1) : onBack())}>Back</button>
         <button type="button" className="button secondary" onClick={repeat}>Repeat</button>
-        <button type="button" className="button" onClick={() => setIndex(index + 1)}>Next</button>
+        <button type="button" className="button" onClick={() => go(index + 1)}>Next</button>
       </div>
       <h3 className={styles.gap}><label htmlFor="step-note">Notes for step {index + 1}</label></h3>
       <textarea id="step-note" rows={3} value={step.note} onChange={(e) => setGuide({ ...guide, steps: guide.steps.with(index, { ...step, note: e.target.value }) })} />
