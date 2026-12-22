@@ -2,6 +2,14 @@
 
 Status: waiting for approval. No app code has been written yet.
 
+## Check before submitting: eligibility
+
+A web search summary says the Devpost page asks for students only and also for
+entrants above the legal age of majority where they live. The Devpost pages refused
+an automated read, so this is not confirmed. Read the official rules and ask the
+organizer. Accessibility also appears there as a focus area, not clearly a track.
+The deadline, 12:00 AM Pacific on 27 December, is the night of 26 December.
+
 ## File layout
 
 ```
@@ -34,8 +42,12 @@ Bench mode only accepts a guide that has been through the checks.
    output, one retry, then the original sentences marked "Check this step."
 3. **School laptops may lack WebGPU, or the network may block the model download.**
    Plan: samples, chatbot mode and Color Watch never need a model.
-4. **Safety text gets lost.** Plan: safety sentences are found by plain code in the
-   handout itself, not taken from the AI. An unplaced warning shows on every step.
+4. **Safety text gets lost.** "Iodine stains skin and clothing, and is harmful if
+   swallowed" has none of the original safety words, so that list alone would miss it.
+   Plan: the safety list is every sentence plain code finds in the handout, plus every
+   warning the AI finds whose quote is really in the handout. The word list also gains
+   harmful, swallow, stain, burn, irritant, poison, sharp, broken glass, do not taste
+   and do not eat. An unplaced warning shows on every step.
 5. **Four days, one person.** Plan: steps 1 to 3 are a complete demo. Cut voice and
    PDF first, then Describe.
 
@@ -43,7 +55,7 @@ Bench mode only accepts a guide that has been through the checks.
 
 | Feature | Unit tests (Vitest) | In the browser (Playwright) |
 |---|---|---|
-| Schema and checks | Good guide, invented quote, changed number, missing sentence, missing warning, text aimed at an AI | A failed check shows the original sentence |
+| Schema and checks | Good guide, invented quote, changed number, missing sentence, missing warning, the iodine sentence above, text aimed at an AI | A failed check shows the original sentence |
 | Color math | Published CIELAB values, every color word, progress from 0 to 100% | - |
 | Bench mode | Step and timer logic | Keyboard only, focus moves to the step heading |
 | Color Watch | Noisy frames, color moving the wrong way, sudden light change | Simulated camera reaches "change detected"; permission denied |
@@ -59,6 +71,9 @@ Bench mode only accepts a guide that has been through the checks.
   about 1.8 GB to download, which is a lot for a school laptop.
 - Vision: `HuggingFaceTB/SmolVLM-256M-Instruct`, Apache 2.0. Roughly 190 MB with the
   q4f16 files. Precision and WebGPU support still need a real test.
+- To verify in build step 5: whether q4f16 models need the WebGPU `shader-f16` feature.
+  If so, detect it, and use a q4f32 build or chatbot mode when it is missing.
+- To verify for CREDITS.md: the Qwen model's license, from its original model card.
 
 ## Schedule
 
@@ -79,3 +94,6 @@ Bench mode only accepts a guide that has been through the checks.
   its own color and would never turn colorless.
 - Safety words match generously ("hot plate", "base of the beaker"). An extra warning
   is better than a missing one.
+- A sentence in the safety list counts as used in the "every sentence" check.
+
+A science teacher should check all three sample labs before the site is shared.
