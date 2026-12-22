@@ -99,6 +99,62 @@ test("the timer pauses, extends and finishes with text", async ({ page }) => {
   await expect(timer.getByRole("alert")).toHaveText("Time is up.");
 });
 
+async function openBench(page: Page, sample: string) {
+  await page.goto("/lab");
+  await page.getByRole("button", { name: `Open sample ${sample}` }).click();
+  for (const name of ["Next: review the guide", "Next: find barriers", "Next: Bench mode"]) await page.getByRole("button", { name }).click();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start the lab" }).click();
+}
+
+test("a running timer keeps going on other steps and on the last screen", async ({ page }) => {
+  await page.clock.install();
+  await openBench(page, "Red cabbage");
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  for (let i = 0; i < 8; i++) await next.click();
+  await page.getByRole("button", { name: "Start timer" }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.clock.runFor(30_000);
+  await expect(page.getByRole("region", { name: "Timer for step 9" }).getByText("1:30")).toBeVisible();
+  for (let i = 0; i < 3; i++) await next.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("You reached the end of the lab");
+  await page.clock.runFor(91_000);
+  await expect(page.getByText("Step 9: Time is up.")).toBeVisible();
+});
+
+test("notes and the teacher note survive a visit to another page", async ({ page }) => {
+  await openBench(page, "Vitamin C test");
+  await page.getByLabel("Notes for step 1").fill("ready");
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Before you start" })).toBeFocused();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByLabel("Note for your teacher").fill("My own words");
+  await page.getByRole("button", { name: "Next: Bench mode" }).click();
+  await page.getByRole("link", { name: "Try Color Watch" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Try Color Watch" })).toBeVisible();
+  await page.getByRole("link", { name: "Start a lab" }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByLabel("Note for your teacher")).toHaveValue("My own words");
+  await page.getByRole("button", { name: "Next: Bench mode" }).click();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start the lab" }).click();
+  await expect(page.getByLabel("Notes for step 1")).toHaveValue("ready");
+});
+
+test("an open edit stays with its step, and focus is never lost", async ({ page }) => {
+  await page.goto("/lab");
+  await page.getByRole("button", { name: "Open sample Vitamin C test" }).click();
+  await page.getByRole("button", { name: "Next: review the guide" }).click();
+  await page.getByRole("button", { name: "Edit step 5" }).click();
+  await page.getByLabel("Your wording for step 5").fill("Write down the drops.");
+  await page.getByRole("button", { name: /Add as a step Iodine turns/ }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Steps", exact: true })).toBeFocused();
+  await expect(page.getByLabel("Your wording for step 6")).toHaveValue("Write down the drops.");
+  await page.getByRole("button", { name: "Save step 6" }).click();
+  await expect(page.getByRole("button", { name: "Edit step 6" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 3, name: /Step 5: Add vitamin C solution one drop/ })).toBeVisible();
+});
+
 test("every stage fits a 320 pixel screen, even with the largest text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/lab");

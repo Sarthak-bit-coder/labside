@@ -12,11 +12,19 @@ import styles from "./lab.module.css";
 const STAGES = ["Add", "What helps", "Review", "Barriers", "Bench mode"];
 
 /** One lab in progress. mode always tells the student where the guide came from. */
-export type Lab = { handout: string; guide: CheckedGuide; mode: string };
+export type Lab = { handout: string; guide: CheckedGuide; mode: string; teacherNote?: string };
+
+// The lab in progress, kept in memory so that visiting another LabSide page does not lose it.
+// It is not saved to the device: closing or refreshing the tab clears it, so warn first.
+let kept: { stage: number; lab: Lab | null } = { stage: 0, lab: null };
+const hasWork = (lab: Lab | null) => Boolean(lab && (lab.teacherNote || lab.guide.steps.some((s) => s.note)));
+const warn = (e: BeforeUnloadEvent) => {
+  if (hasWork(kept.lab)) e.preventDefault();
+};
 
 export function LabFlow({ samples }: { samples: Sample[] }) {
-  const [stage, setStage] = useState(0);
-  const [lab, setLab] = useState<Lab | null>(null);
+  const [stage, setStage] = useState(kept.stage);
+  const [lab, setLab] = useState<Lab | null>(kept.lab);
   const page = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -25,20 +33,18 @@ export function LabFlow({ samples }: { samples: Sample[] }) {
     if (moved.current) page.current?.querySelector("h1")?.focus();
   }, [stage]);
 
-  // Notes live only in this tab, so warn before a refresh throws them away.
-  const hasNotes = lab?.guide.steps.some((s) => s.note) ?? false;
   useEffect(() => {
-    if (!hasNotes) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    kept = { stage, lab };
+    // Never removed, because the notes still need protecting on the other pages. Adding it twice does nothing.
     addEventListener("beforeunload", warn);
-    return () => removeEventListener("beforeunload", warn);
-  }, [hasNotes]);
+  }, [stage, lab]);
 
   const go = (to: number) => {
     moved.current = true;
     setStage(to);
   };
   const start = (next: Lab) => {
+    if (hasWork(lab) && !confirm("Open this lab? Your notes from the current lab will be deleted.")) return;
     setLab(next);
     go(1);
   };
@@ -58,7 +64,7 @@ export function LabFlow({ samples }: { samples: Sample[] }) {
       {stage === 2 && lab && (
         <Review guide={lab.guide} setGuide={setGuide} place={(s) => setGuide(placeSentence(lab.handout, lab.guide, s))} onBack={() => go(1)} onNext={() => go(3)} />
       )}
-      {stage === 3 && lab && <Barriers guide={lab.guide} onBack={() => go(2)} onNext={() => go(4)} />}
+      {stage === 3 && lab && <Barriers guide={lab.guide} edited={lab.teacherNote} onEdit={(teacherNote) => setLab({ ...lab, teacherNote })} onBack={() => go(2)} onNext={() => go(4)} />}
       {stage === 4 && lab && <Bench guide={lab.guide} setGuide={setGuide} onBack={() => go(3)} />}
     </div>
   );

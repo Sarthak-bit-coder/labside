@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CheckedGuide, CheckedStep } from "@/lib/guide/checks";
 import { timerSeconds } from "@/lib/guide/text";
 import { SafetyList } from "./SafetyList";
@@ -16,6 +16,7 @@ type Props = {
 
 export function Review({ guide, setGuide, place, onBack, onNext }: Props) {
   const [status, setStatus] = useState("");
+  const stepsHeading = useRef<HTMLHeadingElement>(null);
   const save = (index: number, text: string) => {
     const old = guide.steps[index];
     const step = { ...old, instruction: text, timerSeconds: timerSeconds(text), problems: [...new Set([...old.problems, EDITED])] };
@@ -36,7 +37,7 @@ export function Review({ guide, setGuide, place, onBack, onNext }: Props) {
           {guide.notPlaced.map((s) => (
             <li key={s} className={styles.sample}>
               <p>“{s}”</p>
-              <button type="button" className="button secondary small" onClick={() => { place(s); setStatus("Added as a step, in the handout’s order."); }}>
+              <button type="button" className="button secondary small" onClick={() => { place(s); setStatus("Added as a step, in the handout’s order."); stepsHeading.current?.focus(); }}>
                 Add as a step<span className="srOnly"> {s}</span>
               </button>
             </li>
@@ -51,10 +52,11 @@ export function Review({ guide, setGuide, place, onBack, onNext }: Props) {
         </>
       )}
 
-      <h2 className={styles.gap}>Steps</h2>
+      <h2 className={styles.gap} ref={stepsHeading} tabIndex={-1}>Steps</h2>
       <p role="status">{status}</p>
       <ol className={styles.list}>
-        {guide.steps.map((s, i) => <Step key={`${i} ${s.source}`} step={s} number={i + 1} onSave={(t) => save(i, t)} />)}
+        {/* The key must not use the step number: adding a step would move an open edit onto another step. */}
+        {guide.steps.map((s, i) => <Step key={`${s.source} ${guide.steps.slice(0, i).filter((x) => x.source === s.source).length}`} step={s} number={i + 1} onSave={(t) => save(i, t)} />)}
       </ol>
       <div className="row">
         <button type="button" className="button secondary" onClick={onBack}>Back</button>
@@ -66,6 +68,11 @@ export function Review({ guide, setGuide, place, onBack, onNext }: Props) {
 
 function Step({ step, number, onSave }: { step: CheckedStep; number: number; onSave: (text: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const edit = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setDraft(null);
+    edit.current?.focus(); // Save and Cancel disappear, so focus needs somewhere to go
+  };
   return (
     <li className={styles.reviewStep}>
       <span className={styles.number} aria-hidden="true">{number}</span>
@@ -79,14 +86,14 @@ function Step({ step, number, onSave }: { step: CheckedStep; number: number; onS
             <p><label htmlFor={`edit-${number}`}>Your wording for step {number}</label></p>
             <textarea id={`edit-${number}`} rows={3} value={draft} autoFocus onChange={(e) => setDraft(e.target.value)} />
             <div className="row">
-              <button type="button" className="button small" disabled={!draft.trim()} onClick={() => { onSave(draft.trim()); setDraft(null); }}>Save step {number}</button>
-              <button type="button" className="button secondary small" onClick={() => setDraft(null)}>Cancel</button>
+              <button type="button" className="button small" disabled={!draft.trim()} onClick={() => { onSave(draft.trim()); close(); }}>Save step {number}</button>
+              <button type="button" className="button secondary small" onClick={close}>Cancel</button>
             </div>
           </>
         )}
       </div>
       <p className={styles.source}><strong>From the handout</strong><br />“{step.source}”</p>
-      <button type="button" className="button secondary small" aria-expanded={draft !== null} onClick={() => setDraft(draft === null ? step.instruction : null)}>
+      <button type="button" ref={edit} className="button secondary small" aria-expanded={draft !== null} onClick={() => setDraft(draft === null ? step.instruction : null)}>
         Edit<span className="srOnly"> step {number}</span>
       </button>
     </li>

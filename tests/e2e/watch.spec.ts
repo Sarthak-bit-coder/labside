@@ -31,6 +31,13 @@ test("the simulated camera hears blue fade to colorless", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("a saved sound-off choice is respected", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("labside-prefs", JSON.stringify({ sound: false })));
+  await page.goto("/watch-test");
+  await page.getByRole("button", { name: "Turn on Color Watch" }).click();
+  await expect(page.getByRole("button", { name: "Mute sound" })).toHaveAttribute("aria-pressed", "true");
+});
+
 async function openWatch(page: Page) {
   await page.goto("/lab");
   await page.getByRole("button", { name: "Open sample Vitamin C test" }).click();

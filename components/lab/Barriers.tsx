@@ -5,9 +5,18 @@ import type { CheckedGuide } from "@/lib/guide/checks";
 import { usePrefs } from "@/lib/prefs";
 import styles from "./lab.module.css";
 
-export function Barriers({ guide, onBack, onNext }: { guide: CheckedGuide; onBack: () => void; onNext: () => void }) {
+type Props = {
+  guide: CheckedGuide;
+  /** The student's own version of the note, once they have changed it. */
+  edited?: string;
+  onEdit: (note: string) => void;
+  onBack: () => void;
+  onNext: () => void;
+};
+
+export function Barriers({ guide, edited, onEdit, onBack, onNext }: Props) {
   const barriers = barriersFor(guide, usePrefs());
-  const [note, setNote] = useState(() => teacherNote(guide, barriers));
+  const note = edited ?? teacherNote(guide, barriers);
   const [status, setStatus] = useState("");
   async function copy() {
     try {
@@ -36,7 +45,7 @@ export function Barriers({ guide, onBack, onNext }: { guide: CheckedGuide; onBac
         )}
         <h2 className={styles.gap}><label htmlFor="note">Note for your teacher</label></h2>
         <p>Change anything you like. LabSide never sends this. You copy or print it.</p>
-        <textarea id="note" rows={14} value={note} onChange={(e) => setNote(e.target.value)} />
+        <textarea id="note" rows={14} value={note} onChange={(e) => onEdit(e.target.value)} />
         <div className="row">
           <button type="button" className="button secondary" onClick={copy}>Copy note</button>
           <button type="button" className="button secondary" onClick={() => window.print()}>Print note</button>

@@ -104,7 +104,8 @@ export function checkGuide(handout: string, guide: Guide): CheckedGuide {
     const changeOf = (s: Guide["steps"][number]) => {
       const change = s.expectedChange;
       if (!change) return null;
-      if (change.kind !== "color" || mentionsColor(source, change.from) || mentionsColor(source, change.to)) return change;
+      // Color Watch tracks the end color, so that word must really be in the handout.
+      if ((change.kind !== "color" && change.kind !== "cloudiness") || mentionsColor(source, change.to)) return change;
       problems.push("The color change was not in the handout's sentence, so it was removed.");
       return null;
     };

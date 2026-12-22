@@ -16,10 +16,16 @@ export function Bench(props: Props) {
   const { guide, onBack } = props;
   const [approved, setApproved] = useState(false);
   const [started, setStarted] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const wasStarted = useRef(false);
+  useEffect(() => {
+    if (wasStarted.current && !started) title.current?.focus();
+    wasStarted.current = started;
+  }, [started]);
   if (started) return <Steps {...props} onBack={() => setStarted(false)} />;
   return (
     <>
-      <h1 tabIndex={-1}>Before you start</h1>
+      <h1 ref={title} tabIndex={-1}>Before you start</h1>
       <SafetyList warnings={guide.safety} />
       <h2>Materials</h2>
       {guide.materials.length ? <ul>{guide.materials.map((m) => <li key={m}>{m}</li>)}</ul> : <p>LabSide found no materials list. Check the handout.</p>}
@@ -69,11 +75,19 @@ function Steps({ guide, setGuide, onBack }: Props) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  // Every timer stays mounted, so moving between steps never stops one. The key lets React keep them on the last screen too.
+  const timers = (
+    <div key="timers">
+      {guide.steps.map((s, i) => s.timerSeconds && <Timer key={i} seconds={s.timerSeconds} extraTime={prefs.extraTime} step={i + 1} current={index + 1} />)}
+    </div>
+  );
+
   if (!step) {
     return (
       <>
         <h1 ref={heading} tabIndex={-1}>You reached the end of the lab</h1>
         <p>Your notes are only in this tab. Export them before you close it.</p>
+        {timers}
         <div className="row">
           <button type="button" className="button secondary" onClick={() => setIndex(index - 1)}>Back</button>
           <button type="button" className="button" onClick={download}>Export lab record</button>
@@ -114,7 +128,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
           setTimeout(() => watchButton.current?.focus());
         }} />
       )}
-      {step.timerSeconds && <Timer key={index} seconds={step.timerSeconds} extraTime={prefs.extraTime} />}
+      {timers}
       <div className={styles.benchButtons}>
         <button type="button" className="button secondary" onClick={() => (index ? go(index - 1) : onBack())}>Back</button>
         <button type="button" className="button secondary" onClick={repeat}>Repeat</button>

@@ -108,6 +108,14 @@ describe("safety checks", () => {
     expect(g.notPlaced).toContain("Measure 20 mL of starch solution into the beaker.");
   });
 
+  it("removes an end color the sentence never mentions, even if the start color is real", () => {
+    const from = good().steps[1].expectedChange!.to;
+    for (const kind of ["color", "cloudiness"] as const) {
+      const g = change((x) => (x.steps[1].expectedChange = { from, to: "pink", kind }));
+      expect(g.steps[1].expectedChange).toBeNull();
+    }
+  });
+
   it("removes a color change the sentence never mentions", () => {
     const g = change((x) => (x.steps[0].expectedChange = { from: "red", to: "green", kind: "color" }));
     expect(g.steps[0].expectedChange).toBeNull();

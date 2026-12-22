@@ -35,7 +35,8 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
   const [seen, setSeen] = useState("");
   const [count, setCount] = useState(0);
   const [tracker, setTracker] = useState<Tracker | null>(null);
-  const [muted, setMuted] = useState(!prefs.sound);
+  const [muteChoice, setMuteChoice] = useState<boolean | null>(null);
+  const muted = muteChoice ?? !prefs.sound; // the saved choice, until the button is used
   const [volume, setVolume] = useState(40);
   const [polite, setPolite] = useState("");
 
@@ -209,7 +210,7 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
             <div className="row">
               <button type="button" className="button" onClick={begin}>{tracker ? "Set starting color again" : "Set starting color"}</button>
               <button type="button" className="button secondary" onClick={() => { startTone()?.stop(); setPolite("Setting the starting color in 3 seconds."); setCount(3); }}>Set it in 3 seconds</button>
-              <button type="button" className="button secondary" aria-pressed={muted} onClick={() => setMuted(!muted)}>Mute sound</button>
+              <button type="button" className="button secondary" aria-pressed={muted} onClick={() => setMuteChoice(!muted)}>Mute sound</button>
               <button type="button" className="button secondary" onClick={() => { stop(); onClose?.(); }}>{simulated ? "Turn off" : "Turn off camera"}</button>
             </div>
             <label htmlFor="volume">Tone volume</label>
