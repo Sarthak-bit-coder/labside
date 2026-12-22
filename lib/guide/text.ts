@@ -47,7 +47,9 @@ const SMALL_WORDS = new Set(
 
 /** The words and numbers that carry meaning, in order, without endings so "swirl" matches "swirling". */
 export function keyWordList(text: string): string[] {
-  const words = normalize(text).toLowerCase().match(/[a-z]+(?:'[a-z]+)?|\d+(?:[.,/]\d+)*/g) ?? [];
+  // "cup A" is a label, not the word "a", so it has to survive the small-word filter.
+  const labeled = normalize(text).replace(/(?<=[a-z,] )A\b/g, "labela");
+  const words = labeled.toLowerCase().match(/[a-z]+(?:'[a-z]+)?|\d+(?:[.,/]\d+)*/g) ?? [];
   return words.filter((w) => !SMALL_WORDS.has(w)).map((w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s|e)$/, "") : w));
 }
 

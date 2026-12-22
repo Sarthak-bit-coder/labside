@@ -1,0 +1,139 @@
+{
+  "title": "Red Cabbage Indicator",
+  "materials": [
+    "red cabbage juice",
+    "white vinegar",
+    "baking soda solution",
+    "lemon juice",
+    "three clear cups",
+    "stirring rod"
+  ],
+  "safetyWarnings": [
+    {
+      "sourceQuote": "Vinegar can irritate your eyes, and you should not taste anything in the lab, so tell your teacher about any splash."
+    }
+  ],
+  "steps": [
+    {
+      "instruction": "Put on your goggles.",
+      "sourceQuote": "Put on your goggles.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Pour 10 mL of red cabbage juice into each of the three cups.",
+      "sourceQuote": "Pour 10 mL of red cabbage juice into each of the three cups, and label the cups A, B and C.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "measuring",
+          "reason": "Reading a liquid level depends on seeing small markings.",
+          "suggestions": [
+            "Use a syringe with raised or notched markings.",
+            "Ask a partner to read the level aloud."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Label the cups A, B and C.",
+      "sourceQuote": "Pour 10 mL of red cabbage juice into each of the three cups, and label the cups A, B and C.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "reading",
+          "reason": "Handwritten labels can be hard to read.",
+          "suggestions": [
+            "Use large print or raised labels on the cups."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Add 5 mL of white vinegar to cup A and stir until the purple juice turns pink.",
+      "sourceQuote": "Add 5 mL of white vinegar to cup A and stir until the purple juice turns pink.",
+      "timerSeconds": null,
+      "expectedChange": {
+        "from": "purple",
+        "to": "pink",
+        "kind": "color"
+      },
+      "barriers": [
+        {
+          "type": "color",
+          "reason": "The step ends when a color appears.",
+          "suggestions": [
+            "Use Color Watch to hear the change.",
+            "Ask a partner to describe the color aloud."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Rinse the stirring rod with water.",
+      "sourceQuote": "Rinse the stirring rod with water.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Add 5 mL of baking soda solution to cup B and stir until the purple juice turns blue.",
+      "sourceQuote": "Add 5 mL of baking soda solution to cup B and stir until the purple juice turns blue.",
+      "timerSeconds": null,
+      "expectedChange": {
+        "from": "purple",
+        "to": "blue",
+        "kind": "color"
+      },
+      "barriers": [
+        {
+          "type": "color",
+          "reason": "Purple and blue are easy to confuse.",
+          "suggestions": [
+            "Use Color Watch to hear the change.",
+            "Place a white card behind the cup for contrast."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Rinse the stirring rod with water.",
+      "sourceQuote": "Rinse the stirring rod with water.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Add 5 mL of lemon juice to cup C and stir.",
+      "sourceQuote": "Add 5 mL of lemon juice to cup C and stir.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Wait 2 minutes.",
+      "sourceQuote": "Wait 2 minutes, then record the color of each cup.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Then record the color of each cup.",
+      "sourceQuote": "Wait 2 minutes, then record the color of each cup.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "color",
+          "reason": "The result is a color.",
+          "suggestions": [
+            "Ask a partner to describe each color aloud."
+          ]
+        }
+      ]
+    }
+  ]
+}

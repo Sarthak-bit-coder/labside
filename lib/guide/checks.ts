@@ -16,6 +16,8 @@ export type CheckedStep = {
   warnings: string[];
   /** Why this step needs a second look. Empty means every check passed. */
   problems: string[];
+  /** The student's own note. Kept here so it stays with its step if steps are added. */
+  note: string;
 };
 
 export type CheckedGuide = {
@@ -29,7 +31,7 @@ export type CheckedGuide = {
 };
 
 const SAFETY_WORDS =
-  /\b(caution|warnings?|danger(ous)?|goggles|gloves|aprons?|flammable|corrosive|toxic|hot|fume hood|acids?|acidic|bases?|harmful|swallow\w*|stain\w*|burn\w*|irritat\w*|irritants?|poison\w*|sharp|broken glass|do not (taste|eat|drink|touch|inhale)|never (taste|eat|drink|touch|inhale)|knife|blade|scalpel)\b/i;
+  /\b(caution|warnings?|danger(ous)?|goggles|gloves|aprons?|flammable|corrosive|toxic|hot|fume hood|acids?|acidic|bases?|harmful|swallow\w*|stain\w*|burn\w*|irritat\w*|irritants?|poison\w*|sharp|broken glass|do not (taste|eat|drink|touch|inhale)|never (taste|eat|drink|touch|inhale)|knife|blade|scalpel|slippery)\b/i;
 
 export const isSafetySentence = (sentence: string) => SAFETY_WORDS.test(sentence);
 
@@ -107,11 +109,11 @@ export function checkGuide(handout: string, guide: Guide): CheckedGuide {
       return null;
     };
     const changes = group.map(changeOf);
-    const base = { source, warnings: [], problems };
+    const base = () => ({ source, warnings: [], problems, note: "" });
 
     if (problems.length) {
       return [{
-        ...base,
+        ...base(),
         instruction: source,
         timerSeconds: timerSeconds(source),
         expectedChange: changes.find(Boolean) ?? null,
@@ -119,7 +121,7 @@ export function checkGuide(handout: string, guide: Guide): CheckedGuide {
       }];
     }
     return group.map((s, i) => ({
-      ...base,
+      ...base(),
       instruction: normalize(s.instruction),
       timerSeconds: timerSeconds(s.instruction),
       expectedChange: changes[i],
@@ -159,6 +161,20 @@ export function checkGuide(handout: string, guide: Guide): CheckedGuide {
   );
 
   return { title, materials, safety, steps, notPlaced, leftOut };
+}
+
+/** Turns a "not placed" sentence into a step, at its own place in the handout's order. */
+export function placeSentence(handout: string, guide: CheckedGuide, sentence: string): CheckedGuide {
+  const sentences = splitSentences(handout);
+  const order = (text: string) => sentences.findIndex((s) => text.startsWith(s));
+  const at = guide.steps.findIndex((s) => order(s.source) > order(sentence));
+  const step: CheckedStep = {
+    instruction: sentence, source: sentence, timerSeconds: timerSeconds(sentence), expectedChange: null, barriers: [],
+    // Warnings with no step of their own show on every step, so this one needs them too.
+    warnings: guide.safety.filter((w) => guide.steps.every((s) => s.warnings.includes(w))), problems: [], note: "",
+  };
+  const index = at < 0 ? guide.steps.length : at;
+  return { ...guide, steps: guide.steps.toSpliced(index, 0, step), notPlaced: guide.notPlaced.filter((s) => s !== sentence) };
 }
 
 /** Used when the AI fails completely: every handout sentence becomes its own step. */

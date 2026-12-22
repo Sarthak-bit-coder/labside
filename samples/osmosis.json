@@ -1,0 +1,130 @@
+{
+  "title": "Osmosis in Potato Slices",
+  "materials": [
+    "four potato slices",
+    "two cups",
+    "tap water",
+    "salt water",
+    "paper towels",
+    "balance"
+  ],
+  "safetyWarnings": [
+    {
+      "sourceQuote": "Wipe up spills right away, because a wet floor is slippery and nobody should eat the potato after it has been on the lab bench."
+    }
+  ],
+  "steps": [
+    {
+      "instruction": "Label one cup \"water\" and the other cup \"salt water\".",
+      "sourceQuote": "Label one cup \"water\" and the other cup \"salt water\", and pour 100 mL of the matching liquid into each cup.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "reading",
+          "reason": "The two cups look the same once they are filled.",
+          "suggestions": [
+            "Use raised or large print labels on the cups."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Pour 100 mL of the matching liquid into each cup.",
+      "sourceQuote": "Label one cup \"water\" and the other cup \"salt water\", and pour 100 mL of the matching liquid into each cup.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "measuring",
+          "reason": "Reading a liquid level depends on seeing small markings.",
+          "suggestions": [
+            "Use a syringe with raised or notched markings.",
+            "Ask a partner to read the level aloud."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Blot each slice dry with a paper towel.",
+      "sourceQuote": "Blot each slice dry with a paper towel and measure its mass in grams.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Measure its mass in grams.",
+      "sourceQuote": "Blot each slice dry with a paper towel and measure its mass in grams.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "measuring",
+          "reason": "The balance shows its reading on a small screen.",
+          "suggestions": [
+            "Use a talking balance.",
+            "Ask a partner to read the mass aloud."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Put two slices in each cup.",
+      "sourceQuote": "Put two slices in each cup.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Wait 20 minutes.",
+      "sourceQuote": "Wait 20 minutes.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "timing",
+          "reason": "The wait depends on noticing a clock.",
+          "suggestions": [
+            "Use a timer with sound."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Take out the slices.",
+      "sourceQuote": "Take out the slices, blot them dry, and measure the mass of each slice again.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Blot them dry.",
+      "sourceQuote": "Take out the slices, blot them dry, and measure the mass of each slice again.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Measure the mass of each slice again.",
+      "sourceQuote": "Take out the slices, blot them dry, and measure the mass of each slice again.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "measuring",
+          "reason": "Each slice has to be matched to its starting mass.",
+          "suggestions": [
+            "Use a tray with labeled sections to keep the slices in order."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Subtract the starting mass from the final mass for each slice.",
+      "sourceQuote": "Subtract the starting mass from the final mass for each slice.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    }
+  ]
+}

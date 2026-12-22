@@ -1,0 +1,4 @@
+.timer { border: 2px solid var(--ink); border-radius: 8px; padding: 1.25rem; margin-block: 1.5rem; background: var(--paper); }
+.done { border: 8px double var(--ink); }
+.time { font-size: 3.5rem; font-weight: 700; line-height: 1; margin: 0 0 1rem; font-variant-numeric: tabular-nums; }
+.message { font-weight: 700; font-size: 1.375rem; margin: 0.75rem 0 0; min-height: 1.5em; }

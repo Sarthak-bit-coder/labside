@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Osmosis in potato slices > accounts for every sentence and has a safety list 1`] = `
+[
+  "Turn in your table at the end of class.",
+]
+`;
+
+exports[`Osmosis in potato slices > accounts for every sentence and has a safety list 2`] = `
+[
+  "Wipe up spills right away, because a wet floor is slippery and nobody should eat the potato after it has been on the lab bench.",
+]
+`;
+
+exports[`Red cabbage pH indicator > accounts for every sentence and has a safety list 1`] = `
+[
+  "Your teacher has already made the cabbage juice.",
+  "Which liquid changed the color the most?",
+]
+`;
+
+exports[`Red cabbage pH indicator > accounts for every sentence and has a safety list 2`] = `
+[
+  "Put on your goggles.",
+  "Vinegar can irritate your eyes, and you should not taste anything in the lab, so tell your teacher about any splash.",
+]
+`;
+
+exports[`Vitamin C test > accounts for every sentence and has a safety list 1`] = `
+[
+  "Iodine turns starch blue-black, and vitamin C removes that color.",
+  "Your group will compare results on Friday.",
+]
+`;
+
+exports[`Vitamin C test > accounts for every sentence and has a safety list 2`] = `
+[
+  "Put on your goggles and gloves before you open the iodine.",
+  "Iodine stains skin and clothing, and is harmful if swallowed.",
+]
+`;

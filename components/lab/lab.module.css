@@ -1,0 +1,31 @@
+.progress { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; margin-bottom: 1rem; }
+.progress p { margin: 0; }
+.progress progress { appearance: none; width: 12rem; height: 0.875rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); overflow: hidden; }
+.progress progress::-webkit-progress-bar { background: var(--paper); }
+.progress progress::-webkit-progress-value { background: var(--teal); }
+.progress progress::-moz-progress-bar { background: var(--teal); }
+.gap { margin-top: 2.25rem; }
+.choices { border: 0; padding: 0; margin: 1.5rem 0; min-width: 0; }
+.list { list-style: none; margin: 1rem 0; padding: 0; border-top: 2px solid var(--ink); }
+.list > li { border-bottom: 2px solid var(--ink); padding-block: 1.25rem; }
+.sample { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; align-items: center; justify-content: space-between; }
+.sample > :first-child { flex: 1 1 14rem; min-width: 0; margin: 0; }
+.sample p { margin: 0.25rem 0 0; }
+.reviewStep { display: grid; gap: 0.75rem 2rem; justify-items: start; }
+.reviewStep p { margin: 0.5rem 0 0; }
+.reviewStep > div { width: 100%; min-width: 0; }
+@media (min-width: 60rem) { .reviewStep { grid-template-columns: 3.25rem minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: start; } }
+.number { font-size: 2.75rem; line-height: 1; font-weight: 700; color: var(--teal); }
+.reviewStep .source { margin: 0; }
+.flag { display: inline-block; margin: 0 0 0.5rem; padding: 0.2rem 0.75rem; border: 3px dashed var(--ink); background: var(--paper); font-weight: 700; }
+.barrier h2 { font-size: 1.375rem; line-height: 1.3; }
+.printNote { display: none; }
+@media print { .printNote { display: block; white-space: pre-wrap; } }
+.progress + p { margin-top: 0; }
+.benchTitle { font-size: 1.375rem; }
+.bench { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-block: 1.75rem; }
+.bench > div { flex: 1 1 14rem; min-width: 0; }
+.bigNumber { font-size: clamp(3.5rem, 9vw, 7rem); line-height: 0.85; font-weight: 700; color: var(--teal); }
+.instruction { font-size: clamp(1.625rem, 3.4vw, 2.625rem); line-height: 1.2; max-width: 28ch; text-wrap: wrap; }
+.benchButtons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: 1rem; }
+.benchButtons button { min-height: 4.75rem; padding-inline: 0.5rem; }

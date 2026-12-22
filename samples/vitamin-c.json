@@ -1,0 +1,110 @@
+{
+  "title": "Vitamin C Test",
+  "materials": [
+    "starch solution",
+    "iodine solution",
+    "vitamin C solution",
+    "small beaker",
+    "dropper"
+  ],
+  "safetyWarnings": [
+    {
+      "sourceQuote": "Iodine stains skin and clothing, and is harmful if swallowed."
+    }
+  ],
+  "steps": [
+    {
+      "instruction": "Put on your goggles and gloves before you open the iodine.",
+      "sourceQuote": "Put on your goggles and gloves before you open the iodine.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    },
+    {
+      "instruction": "Measure 20 mL of starch solution into the small beaker.",
+      "sourceQuote": "Measure 20 mL of starch solution into the small beaker.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "measuring",
+          "reason": "Reading a liquid level depends on seeing small markings.",
+          "suggestions": [
+            "Use a syringe with raised or notched markings.",
+            "Ask a partner to read the level aloud."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Add 5 drops of iodine solution and swirl until the mixture turns blue-black.",
+      "sourceQuote": "Add 5 drops of iodine solution and swirl until the mixture turns blue-black.",
+      "timerSeconds": null,
+      "expectedChange": {
+        "from": "colorless",
+        "to": "blue-black",
+        "kind": "color"
+      },
+      "barriers": [
+        {
+          "type": "color",
+          "reason": "The step ends when a color appears.",
+          "suggestions": [
+            "Use Color Watch to hear the change.",
+            "Ask a partner to describe the color aloud."
+          ]
+        },
+        {
+          "type": "handling",
+          "reason": "Counting single drops takes steady control.",
+          "suggestions": [
+            "Use a dropper bottle with a grip.",
+            "Ask for a clamp to hold the beaker."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Add vitamin C solution one drop at a time, swirling after each drop, until the blue-black color disappears.",
+      "sourceQuote": "Add vitamin C solution one drop at a time, swirling after each drop, until the blue-black color disappears, and record the number of drops.",
+      "timerSeconds": null,
+      "expectedChange": {
+        "from": "blue-black",
+        "to": "colorless",
+        "kind": "color"
+      },
+      "barriers": [
+        {
+          "type": "color",
+          "reason": "The step ends when a color disappears.",
+          "suggestions": [
+            "Use Color Watch to hear the change.",
+            "Place a white card behind the beaker for contrast."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Record the number of drops.",
+      "sourceQuote": "Add vitamin C solution one drop at a time, swirling after each drop, until the blue-black color disappears, and record the number of drops.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": [
+        {
+          "type": "other",
+          "reason": "Counting drops while watching for a color is two jobs at once.",
+          "suggestions": [
+            "Ask a partner to keep a tally, or use a tactile counter."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Pour the mixture down the sink with plenty of water, and wash your hands.",
+      "sourceQuote": "Pour the mixture down the sink with plenty of water, and wash your hands.",
+      "timerSeconds": null,
+      "expectedChange": null,
+      "barriers": []
+    }
+  ]
+}
