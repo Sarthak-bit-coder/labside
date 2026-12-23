@@ -43,6 +43,10 @@ describe("describe what I see", () => {
     expect(cleanDescription("A beaker holds blue liquid. It is on a table. There is a hand.")).toBe("A beaker holds blue liquid. It is on a table.");
     expect(cleanDescription("The liquid is pale blue. You should add more drops. The reaction is complete. It is safe to drink.")).toBe("The liquid is pale blue.");
     expect(cleanDescription("Stop adding drops.")).toBeNull();
+    for (const advice of ["Keep adding drops.", "Remove it from the light.", "Stirring helps.", "Stopped adding.", "Turn off the heat.", "Turn it down.", "Continue pouring.", "Shake the cup.", "Be careful.", "Make sure it is clear.", "The step is completed.", "Try again.", "Tasting is fine."])
+      expect(cleanDescription(advice), advice).toBeNull();
+    for (const real of ["The liquid turned blue.", "The mixture is pale yellow.", "A clear liquid is in a beaker on a white card."])
+      expect(cleanDescription(real)).toBe(real);
     expect(cleanDescription("A blue liquid")).toBe("A blue liquid");
     expect(cleanDescription("")).toBeNull();
   });

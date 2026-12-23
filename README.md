@@ -62,6 +62,8 @@ LabSide shows the teacher's own sentence and marks it "Check this step."
 
 **Any other static host:** run `npm run build` and upload the `out/` folder.
 On GitHub Pages the site sits in a subfolder, so first add `basePath: "/labside"` to `next.config.ts`.
+Also add an empty file named `.nojekyll` to `out/`, or GitHub Pages hides the `_next` folder.
+On a free GitHub account, Pages needs a public repository.
 
 ## Limits
 

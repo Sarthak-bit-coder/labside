@@ -32,8 +32,13 @@ export function stillProblem({ data, width, height }: Pixels): string | null {
 export const describePrompt = (kind: string) =>
   `This is a photo of a school science lab. The step is about a change in ${kind}. In two short sentences, say what is in the middle of the photo and what color it is. Only say what you can see.`;
 
-const NOT_A_DESCRIPTION =
-  /\b(add|pour|heat|stir|swirl|stop|wait|mix|continue|should|must|need|needs|you can|safe|safely|unsafe|ready|done|finished|complete|completed|success\w*|drink|taste|touch|smell)\b/i;
+// Verbs are matched in every form ("add", "adds", "added", "adding"). Losing a good sentence is fine;
+// passing on an instruction is not. "Turned blue" and "mixture" are descriptions, so they stay.
+const ACTIONS = "add|pour|heat|stir+|swirl|shak|stop+|wait|mix|continu|keep|remov|try|avoid|drink|tast|touch|smell|finish|complet";
+const NOT_A_DESCRIPTION = new RegExp(
+  `\\b(?:${ACTIONS})(?:e|s|es|ed|ing)?\\b|\\bturn(?:ing)? (?:it )?(?:on|off|up|down)\\b|\\b(?:should|must|needs?|you can|make sure|careful\\w*|safe|safely|unsafe|ready|done|success\\w*)\\b`,
+  "i",
+);
 
 /** Keeps at most two sentences, and drops any that give advice or say the step is finished. */
 export function cleanDescription(text: string): string | null {
