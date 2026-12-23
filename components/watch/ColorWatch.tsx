@@ -218,7 +218,7 @@ export function ColorWatch({ from, to, kind = "color", simulated, onStart, onClo
             </div>
             <label htmlFor="volume">Tone volume</label>
             <input id="volume" type="range" min={0} max={100} step={10} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
-            <Describe source={() => (simulated ? simulated.current : video.current)} measured={seen} kind={kind} />
+            <Describe source={() => (simulated ? simulated.current : video.current)} measured={tracker ? describeColor(tracker.smoothed) : seen} kind={kind} />
           </div>
         </div>
       )}

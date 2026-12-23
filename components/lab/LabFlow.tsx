@@ -54,13 +54,14 @@ export function LabFlow({ samples }: { samples: Sample[] }) {
     moved.current = true;
     change({ screen });
   };
-  const start = (next: Lab) => {
-    if (hasWork(lab) && !confirm("Open this lab? Your notes from the current lab will be deleted.")) return;
+  const mayReplace = () => !hasWork(lab) || confirm("Open this lab? Your notes from the current lab will be deleted.");
+  const start = (next: Lab, asked = false) => {
+    if (!asked && !mayReplace()) return;
     setLab(next);
     change({ screen: "add" });
     go(1);
   };
-  const startWith = (guide: CheckedGuide, mode: string) => start({ handout: draft.text, guide, mode });
+  const startWith = (guide: CheckedGuide, mode: string, asked = false) => start({ handout: draft.text, guide, mode }, asked);
   const skipAi = () => startWith(guideFromHandout(draft.text, "No AI was used, so this is the original sentence."), "Original sentences. No AI was used.");
   const setGuide = (guide: CheckedGuide) => setLab((l) => l && { ...l, guide });
 
@@ -76,8 +77,8 @@ export function LabFlow({ samples }: { samples: Sample[] }) {
           onGuide={(guide) => startWith(guide, "Made with a chatbot you chose.")} />
       )}
       {stage === 0 && draft.screen === "device" && (
-        <Device handout={draft.text} onBack={() => open("add")} onChatbot={() => open("chatbot")} onSkip={skipAi}
-          onGuide={(guide) => startWith(guide, "Made by AI on this device.")} />
+        <Device handout={draft.text} mayStart={mayReplace} onBack={() => open("add")} onChatbot={() => open("chatbot")} onSkip={skipAi}
+          onGuide={(guide) => startWith(guide, "Made by AI on this device.", true)} />
       )}
       {stage === 0 && draft.screen === "add" && (
         <Add samples={samples} text={draft.text} setText={(text) => change({ text })} how={draft.how} setHow={(how) => change({ how })} onHandout={open} onSample={(s) => start({ handout: s.handout, guide: checkGuide(s.handout, s.guide), mode: "Saved example. No AI is running." })} />

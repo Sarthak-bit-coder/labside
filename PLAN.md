@@ -71,9 +71,8 @@ Bench mode only accepts a guide that has been through the checks.
   about 1.8 GB to download, which is a lot for a school laptop.
 - Vision: `HuggingFaceTB/SmolVLM-256M-Instruct`, Apache 2.0. Roughly 190 MB with the
   q4f16 files. Precision and WebGPU support still need a real test.
-- To verify in build step 5: whether q4f16 models need the WebGPU `shader-f16` feature.
-  If so, detect it, and use a q4f32 build or chatbot mode when it is missing.
-- To verify for CREDITS.md: the Qwen model's license, from its original model card.
+- q4f16 models need the WebGPU `shader-f16` feature. Devices without it get the q4f32 build.
+- The Qwen model license is Apache 2.0, from its model card.
 
 ## Schedule
 
@@ -89,7 +88,7 @@ Bench mode only accepts a guide that has been through the checks.
 
 - A handout sentence with two actions may become two steps in the same order, both
   showing the same source sentence. Nothing is merged or reordered.
-- Watch appears only for color and cloudiness. Bubbles and solids get Describe only.
+- Watch appears only for color and cloudiness. Describe sits inside Color Watch, so bubbles and solids have neither yet.
 - The vitamin C sample uses a clear vitamin C solution, not juice, because juice has
   its own color and would never turn colorless.
 - Safety words match generously ("hot plate", "base of the beaker"). An extra warning

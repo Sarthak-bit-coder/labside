@@ -83,6 +83,7 @@ test("the timer pauses, extends and finishes with text", async ({ page }) => {
   const timer = page.getByRole("region", { name: "Timer" });
   await expect(timer.getByText("2 minutes left")).toBeAttached();
   await noProblems(page);
+  await freezeClock(page);
   await timer.getByRole("button", { name: "Start timer" }).click();
   await page.clock.runFor(30_000);
   await timer.getByRole("button", { name: "Pause" }).click();
@@ -97,6 +98,9 @@ test("the timer pauses, extends and finishes with text", async ({ page }) => {
   await expect(timer.getByRole("alert")).toHaveText("Time is up.");
 });
 
+/** Stops the pretend clock, which otherwise also ticks in real time and drifts on a slow computer. */
+const freezeClock = async (page: Page) => page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
+
 async function openBench(page: Page, sample: string) {
   await page.goto("/lab");
   await page.getByRole("button", { name: `Open sample ${sample}` }).click();
@@ -108,6 +112,7 @@ async function openBench(page: Page, sample: string) {
 test("a running timer keeps going on other steps and on the last screen", async ({ page }) => {
   await page.clock.install();
   await openBench(page, "Red cabbage");
+  await freezeClock(page);
   const next = page.getByRole("button", { name: "Next", exact: true });
   for (let i = 0; i < 8; i++) await next.click();
   await page.getByRole("button", { name: "Start timer" }).click();

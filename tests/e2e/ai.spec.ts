@@ -46,6 +46,25 @@ test("on-device mode shows progress and reaches the review", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 });
 
+test("replacing a lab with notes is asked once, before the AI starts", async ({ page }) => {
+  await pretendGpu(page, true);
+  await pretendAi(page, [{ type: "guide", guide }]);
+  await page.goto("/lab");
+  await page.getByRole("button", { name: "Open sample Osmosis" }).click();
+  for (const name of ["Next: review the guide", "Next: find barriers"]) await page.getByRole("button", { name }).click();
+  await page.getByLabel("Note for your teacher").fill("Keep me");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByLabel("Paste the text here").fill(handout);
+  await page.getByRole("button", { name: "Make my bench guide" }).click();
+  let asked = 0;
+  page.on("dialog", (d) => (asked++ ? d.accept() : d.dismiss()));
+  await page.getByRole("button", { name: "Download and start" }).click();
+  await expect(page.getByRole("button", { name: "Download and start" })).toBeVisible();
+  await page.getByRole("button", { name: "Download and start" }).click();
+  await expect(page.getByText("Made by AI on this device.")).toBeVisible();
+  expect(asked).toBe(2);
+});
+
 test("on-device mode can be cancelled", async ({ page }) => {
   await pretendGpu(page, true);
   await pretendAi(page, [...Array(9).fill({ type: "loading", percent: 10 }), { type: "guide", guide }], 800);

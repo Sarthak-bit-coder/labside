@@ -5,9 +5,17 @@ import type { TextMessage, TextRequest } from "@/lib/ai/text.worker";
 import type { CheckedGuide } from "@/lib/guide/checks";
 import styles from "./lab.module.css";
 
-type Props = { handout: string; onGuide: (guide: CheckedGuide) => void; onChatbot: () => void; onSkip: () => void; onBack: () => void };
+type Props = {
+  handout: string;
+  /** Asks before replacing a lab that has notes. Asked before the long wait, not after it. */
+  mayStart: () => boolean;
+  onGuide: (guide: CheckedGuide) => void;
+  onChatbot: () => void;
+  onSkip: () => void;
+  onBack: () => void;
+};
 
-export function Device({ handout, onGuide, onChatbot, onSkip, onBack }: Props) {
+export function Device({ handout, mayStart, onGuide, onChatbot, onSkip, onBack }: Props) {
   const [work, setWork] = useState<{ text: string; percent: number } | null>(null);
   const [problem, setProblem] = useState("");
   const [said, setSaid] = useState("");
@@ -44,6 +52,7 @@ export function Device({ handout, onGuide, onChatbot, onSkip, onBack }: Props) {
     setProblem(message);
   }
   async function start() {
+    if (!mayStart()) return;
     setProblem("");
     setWork({ text: "Getting the AI ready.", percent: 0 });
     const next = new Worker(new URL("../../lib/ai/text.worker.ts", import.meta.url), { type: "module" });
