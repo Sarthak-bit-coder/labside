@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { noProblems, noSidewaysScroll } from "./helpers";
+import { noProblems, noSidewaysScroll, pretendGpu } from "./helpers";
 
 const handout = readFileSync("samples/vitamin-c.txt", "utf8");
 const reply = `Here you go!\n\`\`\`json\n${readFileSync("samples/vitamin-c.json", "utf8")}\n\`\`\``;
@@ -24,6 +24,8 @@ test("the home page shows the real step with its warning", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 3, name: /^Step 4: Add vitamin C solution one drop at a time/ })).toBeVisible();
   await expect(page.getByText("Safety: Iodine stains skin")).toBeVisible();
 });
+
+test.beforeEach(({ page }) => pretendGpu(page, false));
 
 test("a handout that is empty or too long is refused, not cut", async ({ page }) => {
   await page.goto("/lab");

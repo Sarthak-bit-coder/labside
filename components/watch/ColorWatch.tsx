@@ -7,6 +7,7 @@ import { alreadyThere, correctLight, startTracking, track, type Tracker, usableW
 import { brightest, centerColor } from "@/lib/color/sample";
 import { usePrefs } from "@/lib/prefs";
 import { speak } from "@/lib/speech";
+import { Describe } from "./Describe";
 import styles from "./watch.module.css";
 
 const ANNOUNCE_MS = 3000;
@@ -14,6 +15,8 @@ const ANNOUNCE_MS = 3000;
 type Props = {
   from: string;
   to: string;
+  /** What changes: color or cloudiness. */
+  kind?: string;
   /** A canvas to read instead of a camera, for the simulated test. */
   simulated?: RefObject<HTMLCanvasElement | null>;
   onStart?: () => void;
@@ -28,7 +31,7 @@ function cameraProblem(error: unknown): string {
   return "The camera could not start in this browser. You can ask a partner to describe the color.";
 }
 
-export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
+export function ColorWatch({ from, to, kind = "color", simulated, onStart, onClose }: Props) {
   const prefs = usePrefs();
   const [on, setOn] = useState(false);
   const [problem, setProblem] = useState("");
@@ -99,9 +102,9 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
     const view = look();
     if (!view) return;
     const center = centerColor(view);
+    setSeen(describeColor(rgbToLab(center)));
     const current = run.current;
     if (!current || !target) {
-      setSeen(describeColor(rgbToLab(center)));
       return;
     }
     const now = performance.now();
@@ -215,6 +218,7 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
             </div>
             <label htmlFor="volume">Tone volume</label>
             <input id="volume" type="range" min={0} max={100} step={10} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
+            <Describe source={() => (simulated ? simulated.current : video.current)} measured={seen} kind={kind} />
           </div>
         </div>
       )}

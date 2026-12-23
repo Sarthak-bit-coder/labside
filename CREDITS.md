@@ -13,7 +13,16 @@
 
 - Next.js, React (MIT)
 - Zod (MIT)
+- WebLLM, `@mlc-ai/web-llm` (Apache 2.0): runs the text model in the browser
+- Transformers.js, `@huggingface/transformers` (Apache 2.0), with ONNX Runtime Web (MIT): runs the picture model
 - Development only: TypeScript and Playwright (Apache 2.0), Vitest (MIT), axe-core (MPL 2.0)
+
+## AI models
+
+Downloaded by the visitor's browser, and only after they press the button.
+
+- Qwen2.5-1.5B-Instruct, Alibaba Cloud's Qwen team (Apache 2.0), in the build made by MLC AI
+- SmolVLM-256M-Instruct, Hugging Face (Apache 2.0)
 
 ## Font
 

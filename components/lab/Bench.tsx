@@ -123,7 +123,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
         <p><button type="button" ref={watchButton} className="button secondary" onClick={() => setWatching(true)}>Watch for this color</button></p>
       )}
       {canWatch && watching && (
-        <ColorWatch from={change.from} to={change.to} onClose={() => {
+        <ColorWatch from={change.from} to={change.to} kind={change.kind} onClose={() => {
           setWatching(false);
           setTimeout(() => watchButton.current?.focus());
         }} />

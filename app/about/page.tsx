@@ -43,10 +43,11 @@ export default function About() {
 
       <h2>Your privacy</h2>
       <p>There are no accounts, ads or tracking. Camera pictures are measured and thrown away at once. Your display choices stay on this device. Your notes stay in this tab until you export them.</p>
+      <p>If you use the on-device AI, your browser downloads the AI files from Hugging Face, GitHub and jsDelivr. Like any website, they can see that your device asked for the files. They never get your handout or your pictures.</p>
 
       <h2>How it was made</h2>
       <p>A high school student planned and directed LabSide. Claude, an AI assistant, wrote most of the code and the sample labs.</p>
-      <p>LabSide is built with Next.js, React and Zod. The typeface is Atkinson Hyperlegible, from the Braille Institute.</p>
+      <p>LabSide is built with Next.js, React and Zod. The on-device AI is Qwen2.5 1.5B, run by WebLLM, and SmolVLM 256M, run by Transformers.js. The typeface is Atkinson Hyperlegible, from the Braille Institute.</p>
     </div>
   );
 }

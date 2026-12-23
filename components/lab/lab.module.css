@@ -31,9 +31,17 @@
 .benchButtons button { min-height: 4.75rem; padding-inline: 0.5rem; }
 .swatch { display: flex; flex: none; width: 7.5rem; height: 2.75rem; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
 .sample > .swatch { flex: none; }
+.sample > .swatch + div { flex: 1 1 14rem; min-width: 0; }
 .swatch span { flex: 1; }
 .numbered { display: flex; gap: 1.75rem; }
+.numbered .number { min-width: 1.75rem; }
 .numbered > div { flex: 1; min-width: 0; }
 .numbered summary { cursor: pointer; padding-block: 0.625rem; font-weight: 700; }
 .problem { padding: 0.875rem 1.125rem; border: 3px dashed var(--ink); background: var(--paper); }
 @media (max-width: 30rem) { .numbered { flex-direction: column; gap: 0.5rem; } }
+.legend { padding: 0; font-size: 1.375rem; font-weight: 700; margin-bottom: 0.75rem; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.modes label { padding: 1.25rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); }
+.modes label:has(:checked) { background: var(--tint); border-color: var(--teal); outline: 2px solid var(--teal); }
+.work { margin-block: 1.5rem; }
+.work progress { width: 100%; height: 1.75rem; margin-top: 1rem; accent-color: var(--teal); }

@@ -1,0 +1,74 @@
+# LabSide
+
+LabSide helps blind, low-vision and colorblind students run a science lab themselves.
+It turns the teacher's handout into a guide with one step at a time. When a step depends on a
+color, the camera watches for it and a tone rises as the color changes.
+
+It is a static website. There is no server code, account, database, tracking or paid service.
+
+## Try it
+
+1. Open the site and choose **Try a sample lab**, then **Vitamin C test**.
+2. Or choose **Try Color Watch**, which works without a camera.
+
+## Run it on your computer
+
+You need Node.js 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Tests the safety checks, color math and AI handling |
+| `npm run typecheck` | Checks the types |
+| `npm run build` | Builds the finished site into `out/` |
+| `npm run e2e` | Tests the built site in Microsoft Edge, with every other website blocked |
+
+## How it works
+
+```
+handout ──> AI suggests steps ──> plain code checks them ──> you and your teacher review ──> Bench mode
+            (this device, any        (lib/guide/checks.ts)                                    + Color Watch
+             chatbot, or a saved
+             example)
+```
+
+| Folder | What is in it |
+|---|---|
+| `lib/guide/` | The guide's shape and the safety checks. Start with `checks.ts` |
+| `lib/color/` | The color math: how close is this color to the expected one? |
+| `lib/ai/` | The chatbot prompt, the on-device text model, and the picture model |
+| `components/lab/` | The five stages, from Add to Bench mode |
+| `components/watch/` | Color Watch and Describe |
+| `samples/` | Three sample handouts and their saved guides |
+
+The AI is never trusted. If a step has a number, word or order that is not in the handout,
+LabSide shows the teacher's own sentence and marks it "Check this step."
+
+## Put it online for free
+
+**Vercel Hobby** (free for personal projects, no card needed):
+
+1. Push this repository to GitHub.
+2. Sign in at https://vercel.com with GitHub and choose the Hobby plan.
+3. Choose **Add New > Project** and import the repository.
+4. Leave every setting as it is and choose **Deploy**.
+5. Open the link on a phone and a school laptop. The camera needs `https`, which Vercel provides.
+
+**Any other static host:** run `npm run build` and upload the `out/` folder.
+On GitHub Pages the site sits in a subfolder, so first add `basePath: "/labside"` to `next.config.ts`.
+
+## Limits
+
+- LabSide cannot tell you that a lab is safe. Compare every guide with the handout, with your teacher.
+- Lighting and shadows can fool Color Watch.
+- On-device AI needs WebGPU, a large download and enough memory. School networks may block the download.
+- It aims for WCAG 2.2 AA and passes automated checks, but that does not prove full conformance.
+  See `TESTING.md` for the checks a person still has to do.
+
+Credits and AI use are in `CREDITS.md`.

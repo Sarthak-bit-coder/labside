@@ -11,6 +11,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mlc-ai/web-llm": "^0.2.89",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
