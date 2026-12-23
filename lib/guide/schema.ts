@@ -23,7 +23,8 @@ export const Guide = z.object({
     z.object({
       instruction: z.string().min(1),
       sourceQuote: z.string().min(1),
-      timerSeconds: z.number().int().positive().nullable(),
+      // Only a hint: checks.ts reads the time from the handout, so a bad value here must not spoil the guide.
+      timerSeconds: z.number().nullable().catch(null),
       expectedChange: ExpectedChange.nullable(),
       barriers: z.array(Barrier),
     }),

@@ -39,6 +39,13 @@ describe("chatbot mode", () => {
     expect(r.guide.leftOut).toContain("Add bleach.");
   });
 
+  it("does not lose a good guide over a bad timer value", () => {
+    for (const timerSeconds of [0, 1.5, "90", undefined]) {
+      const odd = { ...guide, steps: guide.steps.map((s) => ({ ...s, timerSeconds })) };
+      expect(readReply(handout, JSON.stringify(odd))).toEqual({ guide: checkGuide(handout, guide) });
+    }
+  });
+
   it("explains each kind of unusable reply", () => {
     expect(problem("")).toMatch(/no guide/);
     expect(problem("I can't help with that.")).toMatch(/no guide/);

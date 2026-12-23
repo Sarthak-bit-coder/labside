@@ -29,3 +29,11 @@
 .instruction { font-size: clamp(1.625rem, 3.4vw, 2.625rem); line-height: 1.2; max-width: 28ch; text-wrap: wrap; }
 .benchButtons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: 1rem; }
 .benchButtons button { min-height: 4.75rem; padding-inline: 0.5rem; }
+.swatch { display: flex; flex: none; width: 7.5rem; height: 2.75rem; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.sample > .swatch { flex: none; }
+.swatch span { flex: 1; }
+.numbered { display: flex; gap: 1.75rem; }
+.numbered > div { flex: 1; min-width: 0; }
+.numbered summary { cursor: pointer; padding-block: 0.625rem; font-weight: 700; }
+.problem { padding: 0.875rem 1.125rem; border: 3px dashed var(--ink); background: var(--paper); }
+@media (max-width: 30rem) { .numbered { flex-direction: column; gap: 0.5rem; } }

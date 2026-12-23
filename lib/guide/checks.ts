@@ -30,6 +30,8 @@ export type CheckedGuide = {
   leftOut: string[];
 };
 
+export const AI_FAILED = "The AI could not read this part, so this is the original sentence.";
+
 const SAFETY_WORDS =
   /\b(caution|warnings?|danger(ous)?|goggles|gloves|aprons?|flammable|corrosive|toxic|hot|fume hood|acids?|acidic|bases?|harmful|swallow\w*|stain\w*|burn\w*|irritat\w*|irritants?|poison\w*|sharp|broken glass|do not (taste|eat|drink|touch|inhale)|never (taste|eat|drink|touch|inhale)|knife|blade|scalpel|slippery)\b/i;
 
@@ -178,12 +180,12 @@ export function placeSentence(handout: string, guide: CheckedGuide, sentence: st
   return { ...guide, steps: guide.steps.toSpliced(index, 0, step), notPlaced: guide.notPlaced.filter((s) => s !== sentence) };
 }
 
-/** Used when the AI fails completely: every handout sentence becomes its own step. */
-export function guideFromHandout(handout: string): CheckedGuide {
+/** Used when there is no AI answer: every handout sentence becomes its own step. */
+export function guideFromHandout(handout: string, reason = AI_FAILED): CheckedGuide {
   const steps = splitSentences(handout).map((s) => ({
     instruction: s, sourceQuote: s, timerSeconds: null, expectedChange: null, barriers: [],
   }));
   const checked = checkGuide(handout, { title: "", materials: [], safetyWarnings: [], steps });
-  for (const step of checked.steps) step.problems = ["The AI could not read this part, so this is the original sentence."];
+  for (const step of checked.steps) step.problems = [reason];
   return checked;
 }

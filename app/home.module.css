@@ -1,0 +1,28 @@
+.hero { padding-block: 4rem 3.5rem; }
+.hero h1 { font-size: clamp(2.375rem, 6vw, 4rem); line-height: 1.05; max-width: 17ch; }
+.hero p { font-size: 1.375rem; max-width: 58ch; margin-block: 1.5rem 2rem; }
+.columns { display: flex; flex-wrap: wrap; gap: 2.5rem 3.5rem; align-items: flex-start; padding-block: 3.5rem; }
+.columns > div { flex: 1 1 18rem; min-width: 0; }
+.columns > .wide { flex: 1.5 1 18rem; }
+.columns h2 { margin-bottom: 1rem; }
+.middle { align-items: center; }
+.middle h2, .dark h2 { font-size: 2.25rem; }
+.middle p { margin-bottom: 1.5rem; }
+.tint { background: var(--tint); }
+.handout { line-height: 1.65; margin: 0; }
+.handout mark { background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.card { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.warning { max-width: none; margin: 0; padding: 0.875rem 1.5rem; background: var(--ink); color: var(--paper); }
+.step { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; padding: 1.75rem 1.5rem; }
+.step > div { flex: 1 1 12rem; min-width: 0; }
+.step h3 { font-size: 1.75rem; line-height: 1.25; text-wrap: wrap; }
+.step p { margin-bottom: 1.25rem; }
+.number { font-size: 4.5rem; line-height: 0.9; font-weight: 700; color: var(--teal); }
+.beakers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem; }
+.beaker { display: flex; align-items: flex-end; height: 8rem; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 14px 14px; background: var(--paper); overflow: hidden; }
+.beaker div { width: 100%; height: 72%; border-top: 2px solid var(--ink); forced-color-adjust: none; }
+.note { display: flex; align-items: flex-end; height: 5rem; margin-top: 0.875rem; }
+.note div { width: 100%; background: var(--teal); forced-color-adjust: none; }
+.ends { display: flex; justify-content: space-between; margin-top: 0.625rem; }
+.dark { background: var(--ink); color: var(--paper); padding-block: 3.5rem; }
+.dark ol { display: grid; gap: 0.875rem; max-width: 62ch; margin: 1.5rem 0; padding-left: 1.3em; font-size: 1.375rem; }

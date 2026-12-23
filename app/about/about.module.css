@@ -1,0 +1,12 @@
+.flow { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 0.875rem; margin: 1.75rem 0; padding: 0; }
+.flow li { padding: 1.125rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); }
+.flow strong { display: block; margin-bottom: 0.5rem; font-size: 1.3125rem; line-height: 1.2; }
+.flow .key { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+.flow ~ h2 { margin-top: 3rem; font-size: 1.875rem; }
+.modes { margin: 0.875rem 0 0; border-top: 2px solid var(--ink); }
+.modes div { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; padding-block: 1.125rem; border-bottom: 2px solid var(--ink); }
+.modes dt { flex: 1 1 13rem; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.modes dd { flex: 3 1 18rem; min-width: 0; max-width: 65ch; margin: 0; }
+.limits { margin-top: 3rem; padding: 2rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--paper); }
+.limits h2 { font-size: 1.875rem; }
+.limits ul { display: grid; gap: 0.625rem; margin: 1rem 0 0; padding-left: 1.2em; font-size: 1.3125rem; }

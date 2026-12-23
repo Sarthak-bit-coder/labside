@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DisplayControls } from "@/components/ui/DisplayControls";
+import { Nav } from "@/components/ui/Nav";
 import "./globals.css";
 
 // Downloaded once at build time and served from our own site, so visitors never contact Google.
@@ -22,10 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="siteHeader">
           <div className="wrap siteHeaderRow">
             <Link href="/" className="brand">LabSide</Link>
-            <nav aria-label="Main">
-              <Link href="/lab">Start a lab</Link>
-              <Link href="/watch-test">Try Color Watch</Link>
-            </nav>
+            <Nav />
             <DisplayControls />
           </div>
         </header>

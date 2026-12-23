@@ -8,3 +8,6 @@ export async function noProblems(page: Page) {
   await page.bringToFront();
   expect(violations).toEqual([]);
 }
+
+export const noSidewaysScroll = async (page: Page) =>
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);

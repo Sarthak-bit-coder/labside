@@ -1,9 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { noProblems } from "./helpers";
+import { noProblems, noSidewaysScroll } from "./helpers";
 import { readFileSync } from "node:fs";
 
-const noSidewaysScroll = async (page: Page) =>
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 const press = async (page: Page, name: string | RegExp) => {
   await page.getByRole("button", { name, exact: typeof name === "string" }).focus();
   await page.keyboard.press("Enter");
