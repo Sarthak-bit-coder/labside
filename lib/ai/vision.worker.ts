@@ -33,7 +33,7 @@ self.onmessage = async ({ data }: MessageEvent<VisionRequest>) => {
     const picture = new RawImage(data.picture.data, data.picture.width, data.picture.height, 4).rgb();
     // One whole picture. Splitting it into tiles is far slower and is meant for reading documents.
     const inputs = await processor(text, [picture], { do_image_splitting: false });
-    const output = (await model.generate({ ...inputs, max_new_tokens: 80, do_sample: false, repetition_penalty: 1.1 })) as Tensor;
+    const output = (await model.generate({ ...inputs, max_new_tokens: 80, do_sample: false })) as Tensor;
     const [answer] = processor.batch_decode(output.slice(null, [inputs.input_ids.dims.at(-1)!, null]), { skip_special_tokens: true });
     post({ type: "text", text: answer });
   } catch (error) {

@@ -31,3 +31,4 @@ Downloaded by the visitor's browser, and only after they press the button.
 ## Methods
 
 - CIELAB color space (CIE 1976), using the standard sRGB conversion with a D65 white point.
+- Color names tuned and tested with the xkcd color survey (CC0): https://xkcd.com/color/rgb/

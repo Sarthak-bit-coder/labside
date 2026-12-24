@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDescription, describePrompt, stillProblem } from "@/lib/ai/describe";
+import { cleanDescription, DESCRIBE_PROMPT, stillProblem } from "@/lib/ai/describe";
 
 const W = 160, H = 120;
 /** A drawn beaker on a white card: a colored box with a dark outline. */
@@ -37,17 +37,19 @@ describe("describe what I see", () => {
     expect(stillProblem(blur(blur(beaker(), 5), 5))).toMatch(/too blurry/);
   });
   it("never tells the model which color is expected", () => {
-    expect(describePrompt("color")).not.toMatch(/blue|colorless|clear/i);
+    expect(DESCRIBE_PROMPT).not.toMatch(/blue|colorless|clear/i);
   });
   it("keeps two sentences and drops advice and claims that the step is finished", () => {
-    expect(cleanDescription("A beaker holds blue liquid. It is on a table. There is a hand.")).toBe("A beaker holds blue liquid. It is on a table.");
-    expect(cleanDescription("The liquid is pale blue. You should add more drops. The reaction is complete. It is safe to drink.")).toBe("The liquid is pale blue.");
-    expect(cleanDescription("Stop adding drops.")).toBeNull();
-    for (const advice of ["Keep adding drops.", "Remove it from the light.", "Stirring helps.", "Stopped adding.", "Turn off the heat.", "Turn it down.", "Continue pouring.", "Shake the cup.", "Be careful.", "Make sure it is clear.", "The step is completed.", "Try again.", "Tasting is fine."])
+    expect(cleanDescription("A beaker holds liquid. It is on a table. There is a hand.")).toBe("A beaker holds liquid. It is on a table.");
+    expect(cleanDescription("The beaker is half full. You should add more drops. The reaction is complete.")).toBe("The beaker is half full.");
+    for (const advice of ["Keep adding drops.", "Remove it from the light.", "Stirring helps.", "Stopped adding.", "Turn off the heat.", "Turn it down.", "Continue pouring.", "Shake the cup.", "Be careful.", "Make sure it is level.", "The step is completed.", "Try again.", "Tasting is fine."])
       expect(cleanDescription(advice), advice).toBeNull();
-    for (const real of ["The liquid turned blue.", "The mixture is pale yellow.", "A clear liquid is in a beaker on a white card."])
-      expect(cleanDescription(real)).toBe(real);
-    expect(cleanDescription("A blue liquid")).toBe("A blue liquid");
+    expect(cleanDescription("A beaker is on a card")).toBe("A beaker is on a card");
     expect(cleanDescription("")).toBeNull();
+  });
+  it("never passes on a color, because the real model called yellow, green and brown liquid blue", () => {
+    for (const color of ["The liquid is blue.", "The background is grey.", "A clear liquid.", "It has a golden color.", "The square is in a pink color."])
+      expect(cleanDescription(color), color).toBeNull();
+    expect(cleanDescription("The liquid is blue. It is in a glass beaker.")).toBe("It is in a glass beaker.");
   });
 });

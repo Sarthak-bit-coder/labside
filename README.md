@@ -10,6 +10,7 @@ It is a static website. There is no server code, account, database, tracking or 
 
 1. Open the site and choose **Try a sample lab**, then **Vitamin C test**.
 2. Or choose **Try Color Watch**, which works without a camera.
+3. Or choose **What color is this?** and point your camera at anything. LabSide names the color.
 
 ## Run it on your computer
 
@@ -44,7 +45,7 @@ handout ──> AI suggests steps ──> plain code checks them ──> you and
 | `lib/color/` | The color math: how close is this color to the expected one? |
 | `lib/ai/` | The chatbot prompt, the on-device text model, and the picture model |
 | `components/lab/` | The five stages, from Add to Bench mode |
-| `components/watch/` | Color Watch and Describe |
+| `components/watch/` | Color Watch, the color finder and Describe |
 | `samples/` | Three sample handouts and their saved guides |
 
 The AI is never trusted. If a step has a number, word or order that is not in the handout,
@@ -68,8 +69,12 @@ On a free GitHub account, Pages needs a public repository.
 ## Limits
 
 - LabSide cannot tell you that a lab is safe. Compare every guide with the handout, with your teacher.
-- Lighting and shadows can fool Color Watch.
-- On-device AI needs WebGPU, a large download and enough memory. School networks may block the download.
+- Lighting and shadows can fool Color Watch and the color finder. Neither can tell clear liquid from white.
+- On-device AI needs WebGPU, a large download (about 880 MB) and enough memory. School networks may block
+  the download. Reading one handout took about 3 to 5 minutes on a laptop with built-in graphics, and the
+  graphics chip sometimes stopped partway. Saved samples and chatbot mode avoid all of this.
+- "Describe what I see" is weak. In our test it called yellow, green and brown liquid "blue," so LabSide
+  removes any color it names and shows the measured color instead.
 - It aims for WCAG 2.2 AA and passes automated checks, but that does not prove full conformance.
   See `TESTING.md` for the checks a person still has to do.
 

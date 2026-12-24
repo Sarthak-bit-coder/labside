@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { cleanDescription, describePrompt, stillProblem } from "@/lib/ai/describe";
+import { cleanDescription, DESCRIBE_PROMPT, stillProblem } from "@/lib/ai/describe";
 import { type GpuKind, gpuKind } from "@/lib/ai/support";
 import type { VisionMessage, VisionRequest } from "@/lib/ai/vision.worker";
 
@@ -9,7 +9,6 @@ type Props = {
   source: () => HTMLVideoElement | HTMLCanvasElement | null;
   /** The color name measured by plain code, shown beside the AI's words. */
   measured: string;
-  kind: string;
 };
 
 /** One still picture, no bigger than the model uses. It stays in memory only until the answer comes. */
@@ -23,7 +22,7 @@ function takeStill(source: HTMLVideoElement | HTMLCanvasElement): ImageData | nu
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-export function Describe({ source, measured, kind }: Props) {
+export function Describe({ source, measured }: Props) {
   const [gpu, setGpu] = useState<GpuKind | null | undefined>(undefined); // undefined while checking
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -66,7 +65,7 @@ export function Describe({ source, measured, kind }: Props) {
         fail("The AI could not describe the picture. Your network may block the download, or this device may not have enough memory. Ask a partner to describe the color.");
       }
     };
-    worker.current.postMessage({ picture, prompt: describePrompt(kind), kind: gpu } satisfies VisionRequest);
+    worker.current.postMessage({ picture, prompt: DESCRIBE_PROMPT, kind: gpu } satisfies VisionRequest);
   }
 
   if (gpu === undefined) return null;

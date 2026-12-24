@@ -7,6 +7,7 @@ import { alreadyThere, correctLight, startTracking, track, type Tracker, usableW
 import { brightest, centerColor } from "@/lib/color/sample";
 import { usePrefs } from "@/lib/prefs";
 import { speak } from "@/lib/speech";
+import { readPicture, useCamera } from "./camera";
 import { Describe } from "./Describe";
 import styles from "./watch.module.css";
 
@@ -15,23 +16,13 @@ const ANNOUNCE_MS = 3000;
 type Props = {
   from: string;
   to: string;
-  /** What changes: color or cloudiness. */
-  kind?: string;
   /** A canvas to read instead of a camera, for the simulated test. */
   simulated?: RefObject<HTMLCanvasElement | null>;
   onStart?: () => void;
   onClose?: () => void;
 };
 
-function cameraProblem(error: unknown): string {
-  const name = error instanceof DOMException ? error.name : "";
-  if (name === "NotAllowedError") return "The camera is blocked. Allow it in your browser’s site settings, then try again. You can also ask a partner to describe the color.";
-  if (name === "NotFoundError" || name === "OverconstrainedError") return "No camera was found on this device.";
-  if (name === "NotReadableError") return "Another app may be using the camera. Close it, then try again.";
-  return "The camera could not start in this browser. You can ask a partner to describe the color.";
-}
-
-export function ColorWatch({ from, to, kind = "color", simulated, onStart, onClose }: Props) {
+export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
   const prefs = usePrefs();
   const [on, setOn] = useState(false);
   const [problem, setProblem] = useState("");
@@ -58,43 +49,12 @@ export function ColorWatch({ from, to, kind = "color", simulated, onStart, onClo
     shown.current = true;
   }, [on]);
 
-  /** Reads one picture. It is drawn small, measured, and overwritten by the next one. Nothing is saved. */
-  function look() {
-    const source = simulated ? simulated.current : video.current;
-    const ctx = small.current?.getContext("2d", { willReadFrequently: true });
-    if (!source || !ctx || (source instanceof HTMLVideoElement && source.readyState < 2)) return null;
-    ctx.drawImage(source, 0, 0, 160, 120);
-    return ctx.getImageData(0, 0, 160, 120);
-  }
+  const look = () => readPicture(simulated ? simulated.current : video.current, small.current);
 
-  // Camera on and off. Leaving the panel always turns the camera off.
-  useEffect(() => {
-    if (!on || simulated) return;
-    let stream: MediaStream | null = null;
-    let closed = false;
-    (async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 640 } }, audio: false });
-        if (closed) return stream.getTracks().forEach((t) => t.stop());
-        stream.getVideoTracks()[0].addEventListener("ended", () => {
-          setProblem("The camera stopped.");
-          stop();
-        });
-        if (video.current) {
-          video.current.srcObject = stream;
-          await video.current.play();
-        }
-      } catch (error) {
-        if (closed) return;
-        setProblem(cameraProblem(error));
-        setOn(false);
-      }
-    })();
-    return () => {
-      closed = true;
-      stream?.getTracks().forEach((t) => t.stop());
-    };
-  }, [on, simulated]);
+  useCamera(on && !simulated, video, (message) => {
+    setProblem(message);
+    stop();
+  });
 
   // One pass per camera frame, about 15 times a second.
   const frame = useRef(() => {});
@@ -218,7 +178,7 @@ export function ColorWatch({ from, to, kind = "color", simulated, onStart, onClo
             </div>
             <label htmlFor="volume">Tone volume</label>
             <input id="volume" type="range" min={0} max={100} step={10} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
-            <Describe source={() => (simulated ? simulated.current : video.current)} measured={tracker ? describeColor(tracker.smoothed) : seen} kind={kind} />
+            <Describe source={() => (simulated ? simulated.current : video.current)} measured={tracker ? describeColor(tracker.smoothed) : seen} />
           </div>
         </div>
       )}

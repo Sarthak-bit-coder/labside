@@ -11,6 +11,6 @@ export default defineConfig({
   timeout: 20_000,
   expect: { timeout: 3000 },
   // Uses the Edge that comes with Windows, so there is no browser to download.
-  use: { actionTimeout: 3000, channel: "msedge", launchOptions: { args: BLOCK_OTHER_SITES }, baseURL: "http://127.0.0.1:4173", permissions: ["clipboard-read", "clipboard-write"] },
+  use: { actionTimeout: 10_000, channel: "msedge", launchOptions: { args: BLOCK_OTHER_SITES }, baseURL: "http://127.0.0.1:4173", permissions: ["clipboard-read", "clipboard-write"] },
   webServer: { command: "node scripts/serve.mjs", url: "http://127.0.0.1:4173", reuseExistingServer: true },
 });

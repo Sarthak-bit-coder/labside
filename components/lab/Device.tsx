@@ -80,7 +80,7 @@ export function Device({ handout, mayStart, onGuide, onChatbot, onSkip, onBack }
       <h1 tabIndex={-1}>Make the guide on this device</h1>
       {!work && (
         <>
-          <p>The first time, your browser downloads about 880 MB and keeps it for next time. Use Wi-Fi, and keep this page open.</p>
+          <p>The first time, your browser downloads about 880 MB and keeps it for next time. Use Wi-Fi, and keep this page open. Reading the handout can then take several minutes.</p>
           <p>The AI files come from Hugging Face and GitHub. Your handout is not sent to them, or to anyone else.</p>
         </>
       )}

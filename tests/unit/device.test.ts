@@ -10,15 +10,10 @@ const handout = `Fade Lab
 5. Pour the water down the sink.
 6. Wash your hands.`;
 
-// A stand-in for the model: it turns every numbered sentence except the title into a step.
-const answer = (prompt: string) => ({
-  steps: [...prompt.matchAll(/^(\d+): (".*")$/gm)].filter((m) => m[1] !== "1").map((m) => ({
-    sentence: Number(m[1]), instruction: JSON.parse(m[2]) as string,
-    expectedChange: m[2].includes("blue") ? { from: "colorless", to: "blue", kind: "color" } : null, hard: ["measuring"],
-  })),
-  materials: [], safety: [] as number[],
-});
-const good: Ask = async (p) => JSON.stringify(answer(p));
+// A stand-in for the model: it calls every sentence an action.
+const sentenceIn = (prompt: string) => JSON.parse(prompt.slice(prompt.lastIndexOf("Sentence: ") + 10)) as string;
+const say = (kind: string, steps: string[] = [], hard: string[] = []) => JSON.stringify({ kind, steps, hard });
+const good: Ask = async () => say("action", [], ["measuring"]);
 const run = (ask: Ask, text = handout) => guideOnDevice(text, ask, () => {});
 
 describe("on-device guide", () => {
@@ -30,55 +25,73 @@ describe("on-device guide", () => {
     expect(guide.title).toBe("Fade Lab");
     expect(guide.steps[2].timerSeconds).toBe(120);
     expect(guide.steps[3].expectedChange?.to).toBe("blue");
+    expect(guide.steps[3].barriers.map((b) => b.type)).toEqual(["color", "measuring"]);
     expect(guide.safety).toContain("Put on your goggles.");
-    expect(seen).toEqual([0, 5, 7]);
+    expect(seen).toEqual([0, 1, 2, 3, 4, 5, 6]);
   });
 
-  it("retries bad JSON once, then uses the marked original sentences for that part only", async () => {
+  it("retries bad JSON once, then marks the original sentence", async () => {
     const attempts: number[] = [];
     const guide = await run(async (p, attempt) => {
-      if (!p.includes("6: ")) return good(p, attempt);
+      if (!sentenceIn(p).startsWith("Wash")) return good(p, attempt);
       attempts.push(attempt);
-      return '{"steps": [';
+      return '{"kind": ';
     });
     expect(attempts).toEqual([0, 1]);
-    expect(guide.steps.slice(-2).map((s) => s.problems)).toEqual([[AI_FAILED], [AI_FAILED]]);
-    expect(guide.steps[0].problems).toEqual([]);
+    expect(guide.steps.map((s) => s.problems)).toEqual([[], [], [], [], [], [AI_FAILED]]);
     const second = await run(async (p, attempt) => (attempt ? good(p, 1) : ""));
     expect(second.steps.every((s) => s.problems.length === 0)).toBe(true);
   });
 
   it("never asks about more text than the model can hold", async () => {
-    const long = (letters: number) => `Stir ${"very ".repeat(letters / 5)}slowly.`;
+    const long = `Stir ${"very ".repeat(1200)}slowly.`;
     const asked: number[] = [];
     const guide = await run(async (p, a) => {
       asked.push(p.length);
       return good(p, a);
-    }, ["Long Lab", long(2000), long(2000), long(6000)].join("\n"));
+    }, `Long Lab\n${long}\nStir slowly.`);
     expect(Math.max(...asked)).toBeLessThan(5000);
-    expect(guide.steps.map((s) => s.problems)).toEqual([[], [], [AI_FAILED]]);
+    expect(guide.steps.map((s) => s.problems)).toEqual([[AI_FAILED], []]);
   });
 
-  it("does not trust sentence numbers it never sent", async () => {
-    const guide = await run(async (p) => JSON.stringify({ ...answer(p), safety: [99] }));
-    expect(guide.steps.every((s) => s.problems.includes(AI_FAILED))).toBe(true);
-  });
-
-  it("catches a changed amount, and lists a step the model skipped", async () => {
-    const guide = await run(async (p) => {
-      const a = answer(p);
-      a.steps = a.steps.filter((s) => !s.instruction.startsWith("Wait")).map((s) => ({ ...s, instruction: s.instruction.replace("20 mL", "200 mL") }));
-      return JSON.stringify(a);
+  it("keeps what it has read if the AI stops for good, and marks the rest", async () => {
+    let asked = 0;
+    const guide = await run(async (p, a) => {
+      if (++asked === 4) throw new Error("device lost");
+      return good(p, a);
     });
-    const measure = guide.steps.find((s) => s.source.startsWith("Measure"))!;
-    expect(measure.instruction).toBe("Measure 20 mL of water.");
-    expect(measure.problems).not.toEqual([]);
-    expect(guide.notPlaced).toContain("Wait 2 minutes.");
+    expect(asked).toBe(4);
+    expect(guide.steps.map((s) => s.problems)).toEqual([[], [], [], [AI_FAILED], [AI_FAILED], [AI_FAILED]]);
+    expect(guide.steps[3].instruction).toBe("Add 5 drops of dye until the water turns blue.");
+  });
+
+  it("keeps the title and materials out of the steps, but never a first step", async () => {
+    const guide = await run(good, "Fade Lab\nMaterials: dye, small beaker\n1. Add 5 drops of dye.");
+    expect(guide.materials).toEqual(["dye", "small beaker"]);
+    expect(guide.steps.map((s) => s.instruction)).toEqual(["Add 5 drops of dye."]);
+    expect((await run(good, "Mix the dye\nStir the water")).steps).toHaveLength(2);
+  });
+
+  it("keeps an instruction the model called information, and lists other sentences it left out", async () => {
+    const guide = await run(async () => say("information"),
+      "Fade Lab\n1. Measure 20 mL of water.\n2. The dye spreads slowly.\n3. Next, add 5 drops of dye.");
+    expect(guide.steps.map((s) => s.instruction)).toEqual(["Measure 20 mL of water.", "Next, add 5 drops of dye."]);
+    expect(guide.notPlaced).toEqual(["The dye spreads slowly."]);
+  });
+
+  it("uses the teacher's wording for a whole sentence, and catches a changed amount in a split one", async () => {
+    const split = "Measure 20 mL of water, then stir it.";
+    const splitInto = (steps: string[]) => run(async () => say("action", steps), `Fade Lab\n1. ${split}`);
+    expect((await splitInto(["Measure 200 mL"])).steps.map((s) => s.instruction)).toEqual([split]);
+    expect((await splitInto(["Measure 20 mL of water", "then stir it."])).steps).toHaveLength(2);
+    const wrong = (await splitInto(["Measure 200 mL of water", "then stir it."])).steps;
+    expect(wrong.map((s) => s.instruction)).toEqual([split]);
+    expect(wrong[0].problems).not.toEqual([]);
   });
 
   it("uses every original sentence when the model finds no steps, and reports a crash", async () => {
-    const empty = await run(async () => JSON.stringify({ steps: [], materials: [], safety: [] }));
-    expect(empty.steps.map((s) => s.instruction)).toContain("Measure 20 mL of water.");
+    const empty = await run(async () => say("information"), "Fade Lab\nThe dye spreads slowly.");
+    expect(empty.steps.map((s) => s.instruction)).toContain("The dye spreads slowly.");
     expect(empty.steps.every((s) => s.problems.includes(AI_FAILED))).toBe(true);
     await expect(run(async () => { throw new Error("device lost"); })).rejects.toThrow("device lost");
   });

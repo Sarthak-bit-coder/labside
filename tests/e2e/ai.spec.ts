@@ -99,13 +99,14 @@ test("the real picture worker starts, and a blocked download is explained", asyn
 
 test("a description is labeled, cleaned and shown beside the measured color", async ({ page }) => {
   await pretendGpu(page, true);
-  await pretendAi(page, [{ type: "loading", percent: 50 }, { type: "text", text: "The liquid is blue. You should add more drops." }]);
+  await pretendAi(page, [{ type: "loading", percent: 50 }, { type: "text", text: "The liquid is yellow. A beaker is on a card. You should add more drops." }]);
   await openCamera(page);
   await page.getByRole("button", { name: "Describe what I see" }).click();
   await expect(page.getByText("AI description: may be wrong. Check with a partner or teacher for anything that matters.")).toBeVisible();
-  await expect(page.getByText("The liquid is blue.", { exact: true })).toBeVisible();
+  await expect(page.getByText("A beaker is on a card.", { exact: true })).toBeVisible();
   await expect(page.getByText("Color measured by LabSide, without AI: blue")).toBeVisible();
   await expect(page.getByText("add more drops")).toHaveCount(0);
+  await expect(page.getByText("yellow")).toHaveCount(0); // the AI got the color wrong, so it must not be shown
   await noProblems(page);
   // The AI must not be told the expected color, or it may repeat it.
   expect(await page.evaluate(() => (window as never as { sent: { prompt: string }[] }).sent[0].prompt)).not.toMatch(/colorless|blue/);

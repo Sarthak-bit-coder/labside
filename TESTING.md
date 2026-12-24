@@ -30,6 +30,12 @@ Write the date, device and result beside each one.
 - [ ] Try it in the real lab room. Note the lighting, and what went wrong.
 - [ ] Walk in front of the light. It should not say "change detected."
 
+## What color is this?
+
+- [ ] Point it at things whose color you know: paper, food coloring, a pH strip, a brown bottle.
+- [ ] Try it under the lab room's lights, with and without white paper in view.
+- [ ] "Say the color" is heard once, with a screen reader on and off.
+
 ## On-device AI (needs a computer with WebGPU)
 
 - [ ] Paste a handout, choose "On this device," and wait for the review.

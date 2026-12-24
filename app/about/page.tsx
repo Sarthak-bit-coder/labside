@@ -36,7 +36,7 @@ export default function About() {
         <ul>
           <li>It cannot tell you that a lab is safe.</li>
           <li>Its checks can miss a mistake, so compare the guide with the handout.</li>
-          <li>Lighting, shadows and shaky cameras can fool Color Watch.</li>
+          <li>Lighting, shadows and shaky cameras can fool Color Watch and the color finder.</li>
           <li>It does not replace your teacher or your partner.</li>
         </ul>
       </section>

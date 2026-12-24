@@ -30,9 +30,13 @@ checked against the handout by plain code. The student and teacher review it bef
 - **Color Watch.** No AI. It averages the pixels in the middle of the picture, corrects for the room's
   light using something white in view, converts to CIELAB (a color space built to match how people see
   differences), and measures how far the color has moved toward the target.
+- **What color is this?** No AI. The same measurement names the color in the middle of the camera picture and
+  says it out loud. It says so when a color is close to a second name, when the square holds two colors, or
+  when the room is too dark. We tuned the names with the public xkcd color survey.
 - **Describe what I see.** An optional small vision model (SmolVLM 256M) describes one still picture.
-  Dark or blurry pictures are refused first. We do not tell the model which color is expected, because
-  small models tend to repeat what they are told.
+  Dark or blurry pictures are refused first. When we tested the real model on drawings, it called yellow,
+  green and brown liquid "blue," so plain code removes any sentence that names a color or gives advice.
+  The color shown beside the description is always the measured one.
 
 ## Visual demonstration
 
@@ -80,7 +84,7 @@ TODO: add what happened when you tried it with real liquid.
 
 - **The AI is not trusted.** Code checks its output, and a person approves it.
 - **Failures are shown.** A failed check is marked, never hidden.
-- **The camera only reports.** Color Watch and Describe never tell a student to add, stop or heat anything.
+- **The camera only reports.** Color Watch, the color finder and Describe never tell a student to add, stop or heat anything.
 - **Private by default.** Camera pictures stay on the device. Before chatbot mode, the student is told
   that the handout goes to the chatbot they choose.
 - **Honest labels.** Saved examples are labeled, and AI descriptions say "may be wrong."

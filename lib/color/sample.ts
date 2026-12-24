@@ -1,6 +1,6 @@
 import type { Rgb } from "./lab";
 
-type Pixels = { data: Uint8ClampedArray; width: number; height: number };
+export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
 
 const average = (pixels: Rgb[]): Rgb =>
   [0, 1, 2].map((i) => pixels.reduce((sum, p) => sum + p[i], 0) / (pixels.length || 1)) as Rgb;
@@ -18,6 +18,11 @@ function read({ data, width, height }: Pixels, keep: (x: number, y: number) => b
 
 /** Average color of the square in the middle of the picture. */
 export const centerColor = (p: Pixels): Rgb => average(read(p, (x, y) => Math.abs(x - 0.5) < 0.08 && Math.abs(y - 0.5) < 0.1));
+
+/** The same square cut into quarters, to notice when it holds more than one color. */
+export const centerParts = (p: Pixels): Rgb[] =>
+  [[0, 0], [0, 1], [1, 0], [1, 1]].map(([right, low]) =>
+    average(read(p, (x, y) => Math.abs(x - 0.5) < 0.08 && Math.abs(y - 0.5) < 0.1 && Number(x >= 0.5) === right && Number(y >= 0.5) === low)));
 
 /** The brightest part of the picture outside the square: a white card, if there is one. */
 export function brightest(p: Pixels): Rgb {

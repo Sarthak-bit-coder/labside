@@ -75,7 +75,7 @@ export default function Home() {
         <div className="wrap">
           <h2>How it works</h2>
           <ol>
-            <li>Paste your handout, and AI splits it into steps and finds the color changes.</li>
+            <li>Paste your handout. AI splits it into steps, and LabSide finds the color changes.</li>
             <li>Plain code checks every step against the handout, and you and your teacher review it.</li>
             <li>Work through one step at a time, with your camera watching for the right color.</li>
           </ol>

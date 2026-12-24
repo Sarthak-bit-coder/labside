@@ -1,3 +1,5 @@
+import { colorWord } from "@/lib/color/names";
+
 // "Describe what I see": plain checks before and after the small vision model.
 
 type Pixels = { data: Uint8ClampedArray; width: number; height: number };
@@ -20,17 +22,13 @@ export function stillProblem({ data, width, height }: Pixels): string | null {
       const i = y * width + x;
       edges.push(Math.abs(4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - width] - gray[i + width]));
     }
-  edges.sort((a, b) => b - a);
+  const sorted = Float32Array.from(edges).sort(); // smallest first; much faster than sorting a plain array
   // shortcut: 12 was picked with drawn pictures, so adjust it after trying a real camera.
-  return edges[Math.floor(edges.length * 0.01)] < 12 ? "The picture is too blurry to describe. Hold the device still, or move it back a little, then try again." : null;
+  return sorted[Math.floor(sorted.length * 0.99)] < 12 ? "The picture is too blurry to describe. Hold the device still, or move it back a little, then try again." : null;
 }
 
-/**
- * The model is told what to look at, but not which color is expected. A small model tends to repeat
- * the color it was given, which would tell the student that the change happened when it did not.
- */
-export const describePrompt = (kind: string) =>
-  `This is a photo of a school science lab. The step is about a change in ${kind}. In two short sentences, say what is in the middle of the photo and what color it is. Only say what you can see.`;
+/** Short, because the small model lost track of a longer question. It is not told which change is expected. */
+export const DESCRIBE_PROMPT = "Can you describe this image?";
 
 // Verbs are matched in every form ("add", "adds", "added", "adding"). Losing a good sentence is fine;
 // passing on an instruction is not. "Turned blue" and "mixture" are descriptions, so they stay.
@@ -40,9 +38,13 @@ const NOT_A_DESCRIPTION = new RegExp(
   "i",
 );
 
-/** Keeps at most two sentences, and drops any that give advice or say the step is finished. */
+// In a real test, the model called yellow, green and brown liquid "blue". Color names only come from
+// the measurement, so a sentence that names any color is dropped.
+const namesColor = (s: string) => colorWord(s) !== null || /\b(?:gr[ae]y|black|gold\w*|tan|beige|teal|cyan|colou?r\w*)\b/i.test(s);
+
+/** Keeps at most two sentences, and drops any that give advice, name a color or say the step is finished. */
 export function cleanDescription(text: string): string | null {
   const whole = text.replace(/\s+/g, " ").trim();
   const sentences = whole.match(/[^.!?]+[.!?]/g) ?? [whole];
-  return sentences.map((s) => s.trim()).filter((s) => !NOT_A_DESCRIPTION.test(s)).slice(0, 2).join(" ") || null;
+  return sentences.map((s) => s.trim()).filter((s) => !NOT_A_DESCRIPTION.test(s) && !namesColor(s)).slice(0, 2).join(" ") || null;
 }

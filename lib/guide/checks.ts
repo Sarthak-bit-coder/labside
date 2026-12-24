@@ -1,4 +1,4 @@
-import { mentionsColor } from "@/lib/color/names";
+import { findChange, mentionsColor } from "@/lib/color/names";
 import type { Barrier, ExpectedChange, Guide } from "./schema";
 import { keyWords, measures, normalize, sameOrder, splitSentences, timerSeconds } from "./text";
 
@@ -172,7 +172,7 @@ export function placeSentence(handout: string, guide: CheckedGuide, sentence: st
   const order = (text: string) => sentences.findIndex((s) => text.startsWith(s));
   const at = guide.steps.findIndex((s) => order(s.source) > order(sentence));
   const step: CheckedStep = {
-    instruction: sentence, source: sentence, timerSeconds: timerSeconds(sentence), expectedChange: null, barriers: [],
+    instruction: sentence, source: sentence, timerSeconds: timerSeconds(sentence), expectedChange: findChange(sentence), barriers: [],
     // Warnings with no step of their own show on every step, so this one needs them too.
     warnings: guide.safety.filter((w) => guide.steps.every((s) => s.warnings.includes(w))), problems: [], note: "",
   };
@@ -183,7 +183,7 @@ export function placeSentence(handout: string, guide: CheckedGuide, sentence: st
 /** Used when there is no AI answer: every handout sentence becomes its own step. */
 export function guideFromHandout(handout: string, reason = AI_FAILED): CheckedGuide {
   const steps = splitSentences(handout).map((s) => ({
-    instruction: s, sourceQuote: s, timerSeconds: null, expectedChange: null, barriers: [],
+    instruction: s, sourceQuote: s, timerSeconds: null, expectedChange: findChange(s), barriers: [],
   }));
   const checked = checkGuide(handout, { title: "", materials: [], safetyWarnings: [], steps });
   for (const step of checked.steps) step.problems = [reason];

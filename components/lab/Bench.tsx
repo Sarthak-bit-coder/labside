@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Timer } from "@/components/ui/Timer";
+import { ColorFinder } from "@/components/watch/ColorFinder";
 import { ColorWatch } from "@/components/watch/ColorWatch";
 import { colorTarget } from "@/lib/color/names";
 import type { CheckedGuide } from "@/lib/guide/checks";
@@ -45,9 +46,10 @@ export function Bench(props: Props) {
 function Steps({ guide, setGuide, onBack }: Props) {
   const prefs = usePrefs();
   const [index, setIndex] = useState(0);
-  const [watching, setWatching] = useState(false);
+  const [camera, setCamera] = useState<"watch" | "find" | null>(null); // one camera tool at a time
   const heading = useRef<HTMLHeadingElement>(null);
   const watchButton = useRef<HTMLButtonElement>(null);
+  const findButton = useRef<HTMLButtonElement>(null);
   const step = guide.steps.at(index);
   const spoken = step
     ? [...step.warnings.map((w) => `Safety: ${w}`), `Step ${index + 1}. ${step.instruction}`].join(" ")
@@ -62,7 +64,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
   }, [index]);
 
   function go(to: number) {
-    setWatching(false);
+    setCamera(null);
     setIndex(to);
   }
   function repeat() {
@@ -119,12 +121,19 @@ function Steps({ guide, setGuide, onBack }: Props) {
           {change && prefs.words && <p>Change to watch for: {change.from} to {change.to}</p>}
         </div>
       </div>
-      {canWatch && !watching && (
-        <p><button type="button" ref={watchButton} className="button secondary" onClick={() => setWatching(true)}>Watch for this color</button></p>
+      <div className="row">
+        {canWatch && camera !== "watch" && <button type="button" ref={watchButton} className="button secondary" onClick={() => setCamera("watch")}>Watch for this color</button>}
+        {camera !== "find" && <button type="button" ref={findButton} className="button secondary" onClick={() => setCamera("find")}>What color is this?</button>}
+      </div>
+      {camera === "find" && (
+        <ColorFinder onClose={() => {
+          setCamera(null);
+          setTimeout(() => findButton.current?.focus());
+        }} />
       )}
-      {canWatch && watching && (
-        <ColorWatch from={change.from} to={change.to} kind={change.kind} onClose={() => {
-          setWatching(false);
+      {canWatch && camera === "watch" && (
+        <ColorWatch from={change.from} to={change.to} onClose={() => {
+          setCamera(null);
           setTimeout(() => watchButton.current?.focus());
         }} />
       )}

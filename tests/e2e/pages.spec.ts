@@ -5,7 +5,7 @@ import { noProblems, noSidewaysScroll, pretendGpu } from "./helpers";
 const handout = readFileSync("samples/vitamin-c.txt", "utf8");
 const reply = `Here you go!\n\`\`\`json\n${readFileSync("samples/vitamin-c.json", "utf8")}\n\`\`\``;
 
-for (const path of ["/", "/about"]) {
+for (const path of ["/", "/about", "/color"]) {
   test(`${path} passes axe, has one h1 and fits a 320 pixel screen`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
