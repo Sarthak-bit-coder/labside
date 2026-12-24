@@ -46,6 +46,7 @@ export function Bench(props: Props) {
 function Steps({ guide, setGuide, onBack }: Props) {
   const prefs = usePrefs();
   const [index, setIndex] = useState(0);
+  const [back, setBack] = useState(false); // which way the last move went, so the new step slides in from that side
   const [camera, setCamera] = useState<"watch" | "find" | null>(null); // one camera tool at a time
   const heading = useRef<HTMLHeadingElement>(null);
   const watchButton = useRef<HTMLButtonElement>(null);
@@ -65,6 +66,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
 
   function go(to: number) {
     setCamera(null);
+    setBack(to < index);
     setIndex(to);
   }
   function repeat() {
@@ -91,7 +93,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
         <p>Your notes are only in this tab. Export them before you close it.</p>
         {timers}
         <div className="row">
-          <button type="button" className="button secondary" onClick={() => setIndex(index - 1)}>Back</button>
+          <button type="button" className="button secondary" onClick={() => go(index - 1)}>Back</button>
           <button type="button" className="button" onClick={download}>Export lab record</button>
           <button type="button" className="button secondary" onClick={onBack}>Leave Bench mode</button>
         </div>
@@ -110,7 +112,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
       {step.warnings.length > 0 && (
         <div className="safety">{step.warnings.map((w) => <p key={w}><strong>Safety:</strong> {w}</p>)}</div>
       )}
-      <div className={styles.bench}>
+      <div key={index} className={styles.bench} data-back={back || undefined}>
         <span className={styles.bigNumber} aria-hidden="true">{index + 1}</span>
         <div>
           {step.problems.length > 0 && <p className={styles.flag}>Check this step</p>}
@@ -121,7 +123,7 @@ function Steps({ guide, setGuide, onBack }: Props) {
           {change && prefs.words && <p>Change to watch for: {change.from} to {change.to}</p>}
         </div>
       </div>
-      <div className="row">
+      <div className={`row ${styles.cameraButtons}`}>
         {canWatch && camera !== "watch" && <button type="button" ref={watchButton} className="button secondary" onClick={() => setCamera("watch")}>Watch for this color</button>}
         {camera !== "find" && <button type="button" ref={findButton} className="button secondary" onClick={() => setCamera("find")}>What color is this?</button>}
       </div>

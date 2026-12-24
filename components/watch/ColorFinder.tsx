@@ -49,7 +49,7 @@ export function ColorFinder({ onClose }: { onClose?: () => void }) {
   }
 
   return (
-    <section className={styles.watch} aria-labelledby="finder-heading">
+    <section className={`${styles.watch} ${onClose ? styles.opened : ""}`} aria-labelledby="finder-heading">
       <h2 id="finder-heading" ref={heading} tabIndex={-1}>Color finder</h2>
       <p><strong>The camera can be fooled by lighting. Your teacher’s instructions come first.</strong></p>
       <p role="alert">{problem}</p>

@@ -137,7 +137,7 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
   if (!target) return null;
   const percent = tracker ? Math.round(tracker.progress * 100) : 0;
   return (
-    <section className={styles.watch} aria-labelledby="watch-heading">
+    <section className={`${styles.watch} ${onClose ? styles.opened : ""}`} aria-labelledby="watch-heading">
       <h2 id="watch-heading" ref={heading} tabIndex={-1}>Color Watch: {from} to {to}</h2>
       <p><strong>The camera can be fooled by lighting. Your teacher’s instructions come first.</strong></p>
       <p role="alert">{problem}</p>
@@ -163,7 +163,7 @@ export function ColorWatch({ from, to, simulated, onStart, onClose }: Props) {
           <div className={styles.readout}>
             {tracker ? (
               <>
-                <p className={styles.status}>{tracker.status === "waiting" ? "Watching for the change" : tracker.status}</p>
+                <p className={`${styles.status} ${tracker.status === "change detected" ? styles.detected : ""}`}>{tracker.status === "waiting" ? "Watching for the change" : tracker.status}</p>
                 <p className={styles.colors}>{describeColor(tracker.smoothed)} <span aria-hidden="true">→</span><span className="srOnly">to</span> {to}, {percent}%</p>
                 <progress max={100} value={percent} aria-label="Progress toward the expected color" />
               </>

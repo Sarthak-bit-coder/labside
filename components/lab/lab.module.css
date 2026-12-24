@@ -2,7 +2,7 @@
 .progress p { margin: 0; }
 .progress progress { appearance: none; width: 12rem; height: 0.875rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); overflow: hidden; }
 .progress progress::-webkit-progress-bar { background: var(--paper); }
-.progress progress::-webkit-progress-value { background: var(--teal); }
+.progress progress::-webkit-progress-value { background: var(--teal); transition: inline-size 0.4s var(--settle); }
 .progress progress::-moz-progress-bar { background: var(--teal); }
 .gap { margin-top: 2.25rem; }
 .choices { border: 0; padding: 0; margin: 1.5rem 0; min-width: 0; }
@@ -25,8 +25,14 @@
 .benchTitle { font-size: 1.375rem; }
 .bench { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-block: 1.75rem; }
 .bench > div { flex: 1 1 14rem; min-width: 0; }
+/* A new step slides in from the side the student is moving toward. */
+.bench { animation: arrive 0.28s var(--settle); }
+.bench[data-back] { animation-name: arriveBack; }
+@keyframes arrive { from { transform: translateX(1.25rem); } }
+@keyframes arriveBack { from { transform: translateX(-1.25rem); } }
 .bigNumber { font-size: clamp(3.5rem, 9vw, 7rem); line-height: 0.85; font-weight: 700; color: var(--teal); }
 .instruction { font-size: clamp(1.625rem, 3.4vw, 2.625rem); line-height: 1.2; max-width: 28ch; text-wrap: wrap; }
+.cameraButtons { margin-block: 1.5rem 2rem; }
 .benchButtons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: 1rem; }
 .benchButtons button { min-height: 4.75rem; padding-inline: 0.5rem; }
 .swatch { display: flex; flex: none; width: 7.5rem; height: 2.75rem; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }

@@ -24,6 +24,10 @@ Write the date, device and result beside each one.
 - [ ] In a window 1280 pixels wide, zoom to 400% on every page. Nothing needs sideways scrolling.
 - [ ] Display > Largest text, More spacing and High contrast all work together.
 
+## Motion
+
+- [ ] Turn on "reduce motion" in the device settings. Steps change at once, and nothing slides or sweeps.
+
 ## Color Watch with real liquid
 
 - [ ] Water and food coloring first, then the vitamin C test with your teacher.
