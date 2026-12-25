@@ -8,7 +8,8 @@
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "video": "next build && node scripts/video/capture.mjs && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/video/speak.ps1 && node scripts/video/cards.mjs && node scripts/video/assemble.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

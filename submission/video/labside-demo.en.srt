@@ -1,0 +1,105 @@
+1
+00:00:00,300 --> 00:00:03,700
+[LabSide: Run the lab yourself,
+one step at a time]
+
+2
+00:00:04,300 --> 00:00:07,919
+This lab says to stop when the blue-black
+color disappears.
+
+3
+00:00:07,919 --> 00:00:10,003
+What if you can't see that?
+
+4
+00:00:10,403 --> 00:00:15,809
+LabSide turns the handout into one step at
+a time, and turns color into sound.
+
+5
+00:00:16,400 --> 00:00:18,324
+This one is a saved example.
+
+6
+00:00:18,324 --> 00:00:21,967
+With your own handout, AI splits it up,
+and plain code
+
+7
+00:00:21,967 --> 00:00:25,459
+checks every step against the teacher's
+words.
+
+8
+00:00:25,867 --> 00:00:27,767
+[Edited on purpose: 20 mL → 200 mL]
+
+9
+00:00:27,867 --> 00:00:32,652
+In this AI reply, 20 was changed to 200 on
+purpose, as a test.
+
+10
+00:00:32,652 --> 00:00:36,975
+LabSide caught it and shows the teacher's
+sentence.
+
+11
+00:00:37,567 --> 00:00:39,381
+I'm using only the keyboard.
+
+12
+00:00:39,381 --> 00:00:42,308
+The safety warning stays with its step.
+
+13
+00:00:45,000 --> 00:00:50,400
+[Illustration: as a color fades,
+a tone rises]
+
+14
+00:00:50,900 --> 00:00:54,830
+This is a built-in animation, not a real
+camera.
+
+15
+00:00:54,830 --> 00:00:55,816
+Listen.
+
+16
+00:00:56,116 --> 00:01:09,922
+[Built-in animation, not a real camera]
+[Tone rises]
+
+17
+00:01:10,022 --> 00:01:12,222
+[Three beeps]
+[On screen: Change detected]
+
+18
+00:01:13,033 --> 00:01:18,375
+It's free, it has no accounts, and the
+camera picture never leaves the device.
+
+19
+00:01:18,867 --> 00:01:21,382
+LabSide doesn't replace your teacher.
+
+20
+00:01:21,382 --> 00:01:24,026
+It helps you do the lab yourself.
+
+21
+00:01:24,333 --> 00:01:26,033
+[labside.vercel.app
+github.com/Sarthak-bit-coder/labside]
+
+22
+00:01:26,033 --> 00:01:27,833
+[Free, no accounts, runs in your browser.
+Built for AI for Humanity 2026.]
+
+23
+00:01:27,833 --> 00:01:29,033
+[Narration: computer voice]

@@ -5,6 +5,8 @@
 - Claude (Anthropic), through Claude Code, wrote most of the code, tests and page text from the author's
   written specification, and helped with the plan and the design mockup. It also wrote the hackathon
   write-up and video plan, took the screenshots and made the diagram in `submission/`.
+- Claude also wrote the scripts in `scripts/video/` that film, draw and join the demo video.
+  Its narration is Windows' built-in computer voice, unless the author records their own.
 - The three sample handouts in `samples/*.txt` were written by Claude for this project.
   No science teacher has checked them yet.
   TODO: have a science teacher check them, and record who and when.
@@ -18,6 +20,13 @@
 - WebLLM, `@mlc-ai/web-llm` (Apache 2.0): runs the text model in the browser
 - Transformers.js, `@huggingface/transformers` (Apache 2.0), with ONNX Runtime Web (MIT): runs the picture model
 - Development only: TypeScript and Playwright (Apache 2.0), Vitest (MIT), axe-core (MPL 2.0)
+
+## Demo video tools
+
+- FFmpeg (GPL 3.0, the Gyan.dev build): joins the picture, sound and captions
+- Blender 4.2 LTS (GPL): draws the title card, the illustration and the end card
+- Playwright and Microsoft Edge: film the live site
+- Windows speech (`System.Speech`, Microsoft Zira): the computer voice
 
 ## AI models
 

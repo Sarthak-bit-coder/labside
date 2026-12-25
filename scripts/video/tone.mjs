@@ -41,7 +41,7 @@ export function makeTone(readings, seconds) {
 }
 
 /** Wraps samples as a 16-bit mono WAV file. */
-function wav(samples) {
+export function wav(samples) {
   const file = Buffer.alloc(44 + samples.length * 2);
   file.write("RIFF", 0);
   file.writeUInt32LE(36 + samples.length * 2, 4);
@@ -59,7 +59,8 @@ function wav(samples) {
   return file;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+/** Makes tone.wav from the newest log. assemble.mjs calls this too, so the sound always fits the footage. */
+export function saveWatchTone() {
   const raw = "submission/video/raw";
   const readings = JSON.parse(readFileSync(`${raw}/watch-progress.json`, "utf8"));
   const { end } = JSON.parse(readFileSync(`${raw}/shot-5.json`, "utf8"));
@@ -67,3 +68,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(`${raw}/tone.wav`, wav(makeTone(readings, end)));
   console.log(`tone.wav: ${end.toFixed(1)} seconds`);
 }
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) saveWatchTone();

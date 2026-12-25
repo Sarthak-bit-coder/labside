@@ -12,3 +12,4 @@ playwright-report/
 # Big video files. scripts/video rebuilds them.
 submission/video/raw/
 submission/video/*.mp4
+__pycache__/

@@ -1,0 +1,8 @@
+This lab says to stop when the blue-black color disappears. What if you can't see that?
+LabSide turns the handout into one step at a time, and turns color into sound.
+This one is a saved example. With your own handout, AI splits it up, and plain code checks every step against the teacher's words.
+In this AI reply, 20 was changed to 200 on purpose, as a test. LabSide caught it and shows the teacher's sentence.
+I'm using only the keyboard. The safety warning stays with its step.
+This is a built-in animation, not a real camera. Listen.
+It's free, it has no accounts, and the camera picture never leaves the device.
+LabSide doesn't replace your teacher. It helps you do the lab yourself.

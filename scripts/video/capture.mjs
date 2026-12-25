@@ -1,7 +1,7 @@
 // Films the live site, one recording per shot, into submission/video/raw/.
 // Usage: node scripts/video/capture.mjs        films every shot
 //        node scripts/video/capture.mjs 3 5    films shots 3 and 5
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
@@ -218,6 +218,7 @@ for (const shot of wanted) {
   marks.end = (Date.now() - began) / 1000;
   await context.close();
   const file = `${RAW}/shot-${shot}.webm`;
+  rmSync(`${RAW}/shot-${shot}.json`, { force: true }); // never keep old times beside new footage
   renameSync(await page.video().path(), file);
   // From here on, every time is a second in the footage.
   const offset = await flashEnd(browser, file);
