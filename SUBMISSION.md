@@ -98,6 +98,7 @@ pictures, not with real liquid. No science teacher has checked the sample labs y
 - **To build it:** Claude (Anthropic), through Claude Code, wrote most of the code, tests, page text and
   sample labs from the author's specification, helped with the plan and the design, and wrote this
   write-up. It also wrote the saved example guides. They did not come from the on-device model.
+  It also wrote the scripts that made the demo video. The video's narration is an AI voice (Kokoro), not a real person.
 - **Inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser
   through WebLLM and Transformers.js.
 

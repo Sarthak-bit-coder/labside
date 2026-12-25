@@ -82,7 +82,7 @@ Testing found other problems too:
 - **Honest labels.** Saved examples say that no AI is running. AI descriptions say "may be wrong."
 - **Known limits.** Small models make mistakes, lighting can fool the camera, and the checks can miss an error. LabSide cannot tell you that a lab is safe.
 
-**AI used to build it:** Claude, through Claude Code, wrote most of the code, tests, page text and sample labs, helped with the plan and design, and wrote this entry, including the challenges and lessons, from the project's code, tests and records. The saved example guides were written by Claude, not by the on-device model.
+**AI used to build it:** Claude, through Claude Code, wrote most of the code, tests, page text and sample labs, helped with the plan and design, and wrote this entry, including the challenges and lessons, from the project's code, tests and records. The saved example guides were written by Claude, not by the on-device model. Claude also wrote the scripts that made the demo video, and the video's narration is an AI voice (Kokoro), not a real person.
 
 **AI used inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser.
 

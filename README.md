@@ -32,6 +32,7 @@ Then open http://localhost:3000.
 | `npm run typecheck` | Checks the types |
 | `npm run build` | Builds the finished site into `out/` |
 | `npm run e2e` | Tests the built site in Microsoft Edge, with every other website blocked |
+| `npm run video` | Films the live site and rebuilds the demo video. See `submission/video/README.md` first |
 
 ## How it works
 
@@ -50,6 +51,8 @@ handout ──> AI suggests steps ──> plain code checks them ──> you and
 | `components/lab/` | The five stages, from Add to Bench mode |
 | `components/watch/` | Color Watch, the color finder and Describe |
 | `samples/` | Three sample handouts and their saved guides |
+| `scripts/video/` | The scripts that make the demo video |
+| `submission/` | The hackathon write-up, screenshots, diagram and video captions |
 
 The AI is never trusted. If a step has a number, word or order that is not in the handout,
 LabSide shows the teacher's own sentence and marks it "Check this step."
