@@ -8,6 +8,7 @@ It is a static website. There is no server code, account, database, tracking or 
 
 - Website: https://labside.vercel.app
 - Code: https://github.com/Sarthak-bit-coder/labside
+- Demo video (under 2 minutes, with captions): https://youtu.be/4KEu8VAqTK4
 
 ## Try it
 

@@ -67,7 +67,7 @@ flowchart LR
 - Public link: https://labside.vercel.app
 - Code: https://github.com/Sarthak-bit-coder/labside
 
-TODO: video link
+- Demo video: https://youtu.be/4KEu8VAqTK4
 
 ## Development process
 

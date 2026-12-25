@@ -1,6 +1,6 @@
 # Devpost entry
 
-Paste each section into the matching box on Devpost. The video link is still a TODO.
+Paste each section into the matching box on Devpost.
 
 ## Project name
 
@@ -96,7 +96,7 @@ next.js, react, typescript, zod, webllm, webgpu, transformers.js, qwen, smolvlm,
 
 - Website: https://labside.vercel.app
 - Code: https://github.com/Sarthak-bit-coder/labside
-- Video: TODO
+- Video: https://youtu.be/4KEu8VAqTK4
 
 ## Pictures to upload
 

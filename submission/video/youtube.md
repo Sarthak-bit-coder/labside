@@ -1,5 +1,7 @@
 # Put the video on YouTube
 
+Done: https://youtu.be/4KEu8VAqTK4 (Unlisted, with English captions).
+
 ## Checklist
 
 1. Watch `labside-demo.mp4` once with sound, all the way through.
@@ -13,7 +15,7 @@
 
 ## Title
 
-LabSide demo: color changes into sound for blind and colorblind students.
+LabSide demo: color changes into sound for blind and colorblind students
 
 ## Description
 
