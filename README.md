@@ -6,6 +6,9 @@ color, the camera watches for it and a tone rises as the color changes.
 
 It is a static website. There is no server code, account, database, tracking or paid service.
 
+- Website: https://labside.vercel.app
+- Code: https://github.com/Sarthak-bit-coder/labside
+
 ## Try it
 
 1. Open https://labside.vercel.app and choose **Try a sample lab**, then **Vitamin C test**.
