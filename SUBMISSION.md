@@ -78,8 +78,10 @@ TODO: video link
 5. Added chatbot mode, the on-device model and Describe.
 6. Reviewed the code after each part and fixed the problems found.
 
-TODO: add what you learned, in your own words.
-TODO: add what happened when you tried it with real liquid.
+The hardest problem, what we learned and what comes next are in `submission/devpost.md`.
+
+**Not tested yet:** Color Watch has only been tested with a built-in animation and simulated camera
+pictures, not with real liquid. No science teacher has checked the sample labs yet.
 
 ## Responsible AI
 
@@ -94,7 +96,7 @@ TODO: add what happened when you tried it with real liquid.
 ## AI tools used
 
 - **To build it:** Claude (Anthropic), through Claude Code, wrote most of the code, tests, page text and
-  sample labs from the author's specification, helped with the plan and the design, and drafted this
+  sample labs from the author's specification, helped with the plan and the design, and wrote this
   write-up. It also wrote the saved example guides. They did not come from the on-device model.
 - **Inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser
   through WebLLM and Transformers.js.

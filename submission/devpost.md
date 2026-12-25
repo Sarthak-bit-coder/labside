@@ -1,6 +1,6 @@
 # Devpost entry
 
-Paste each section into the matching box on Devpost. Lines marked TODO need the author's own answer.
+Paste each section into the matching box on Devpost. The video link is still a TODO.
 
 ## Project name
 
@@ -39,14 +39,18 @@ I planned and directed LabSide on my own. Claude, through Claude Code, wrote mos
 
 ## Challenges we ran into
 
-TODO: the hardest problem and how you solved it, in your own words.
+**The hardest problem was using a small AI model without trusting it.** In a real test, the model that runs in the browser skipped sentences and missed color changes when it read several sentences at once. In a lab, a skipped sentence could be a skipped step. Two changes fixed this:
 
-Two problems that testing found:
+- The model now reads one sentence at a time, and only does small jobs: sorting the sentence, splitting it if it holds two or three actions, and noting what is hard to do without seeing. Plain code handles the title, materials, wording and color changes.
+- Every guide goes through the same safety checks, so any mistake they catch is shown, not hidden. In a later test, the model turned the red cabbage handout into 12 steps in the right order.
+
+Testing found other problems too:
 
 - When we tested the picture model on drawings, it called yellow, green and brown liquid "blue." LabSide now removes any color the model names and shows the measured color instead.
 - The on-device text model is slow. One handout took several minutes on a laptop with built-in graphics, and the graphics chip sometimes stopped partway. Chatbot mode and saved examples avoid this.
+- The first version of the color names called many browns "yellow" or "orange," and called pure blue "purple." The names were tuned with the public xkcd color survey, and now 355 of the 385 survey colors we compared match.
 
-TODO: what happened when you tried Color Watch with real liquid.
+**Not tested yet:** Color Watch has only been tested with a built-in animation and simulated camera pictures. It has not been tried with real liquid, so we do not know yet how well it works under lab lighting.
 
 ## Accomplishments that we're proud of
 
@@ -57,13 +61,17 @@ TODO: what happened when you tried Color Watch with real liquid.
 
 ## What we learned
 
-TODO: what you learned, in your own words.
+- **Give a small AI small jobs.** One sentence at a time worked better than a whole handout.
+- **Check AI with something that is not AI.** Plain code can prove that a number matches the handout. Asking another AI could not.
+- **Measure when you can.** The picture model got colors wrong, and simple math on the pixels did not need a model at all.
+- **Automated accessibility checks are only a start.** They cannot tell whether a page is comfortable to use with a screen reader. A person has to find that out.
 
 ## What's next
 
-TODO: what you would build next.
-
-TODO: whether a science teacher has checked the sample labs. If not, say that this comes next.
+1. Try Color Watch with real liquid in a real lab room, starting with water and food coloring, and fix what goes wrong.
+2. Ask a science teacher to check the three sample labs. None has checked them yet.
+3. Test with screen readers on a computer and a phone.
+4. Ask blind, low-vision and colorblind students what works and what gets in their way, and change LabSide to match.
 
 ## Responsible AI
 
@@ -74,7 +82,7 @@ TODO: whether a science teacher has checked the sample labs. If not, say that th
 - **Honest labels.** Saved examples say that no AI is running. AI descriptions say "may be wrong."
 - **Known limits.** Small models make mistakes, lighting can fool the camera, and the checks can miss an error. LabSide cannot tell you that a lab is safe.
 
-**AI used to build it:** Claude, through Claude Code, wrote most of the code, tests, page text and sample labs, helped with the plan and design, and drafted this entry. The saved example guides were written by Claude, not by the on-device model.
+**AI used to build it:** Claude, through Claude Code, wrote most of the code, tests, page text and sample labs, helped with the plan and design, and wrote this entry, including the challenges and lessons, from the project's code, tests and records. The saved example guides were written by Claude, not by the on-device model.
 
 **AI used inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser.
 
