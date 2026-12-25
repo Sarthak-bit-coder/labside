@@ -1,6 +1,6 @@
 # Hackathon submission
 
-Items marked TODO are for you to fill in. Nothing here claims that disabled users tested LabSide.
+Nothing here claims that disabled users tested LabSide.
 
 ## Project title
 
@@ -101,8 +101,6 @@ pictures, not with real liquid. No science teacher has checked the sample labs y
   It also wrote the scripts that made the demo video. The video's narration is an AI voice (Kokoro), not a real person.
 - **Inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser
   through WebLLM and Transformers.js.
-
-TODO: read this section and correct anything that does not match how you worked.
 
 ## Two-minute video script
 
