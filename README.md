@@ -8,7 +8,7 @@ It is a static website. There is no server code, account, database, tracking or 
 
 ## Try it
 
-1. Open the site and choose **Try a sample lab**, then **Vitamin C test**.
+1. Open https://labside.vercel.app and choose **Try a sample lab**, then **Vitamin C test**.
 2. Or choose **Try Color Watch**, which works without a camera.
 3. Or choose **What color is this?** and point your camera at anything. LabSide names the color.
 
@@ -60,6 +60,9 @@ LabSide shows the teacher's own sentence and marks it "Check this step."
 3. Choose **Add New > Project** and import the repository.
 4. Leave every setting as it is and choose **Deploy**.
 5. Open the link on a phone and a school laptop. The camera needs `https`, which Vercel provides.
+
+This site was put online from the command line instead, with `vercel deploy --prod`. Pushing to GitHub
+does not update it, so run that command again after a change. `vercel.json` tells Vercel it is a Next.js site.
 
 **Any other static host:** run `npm run build` and upload the `out/` folder.
 On GitHub Pages the site sits in a subfolder, so first add `basePath: "/labside"` to `next.config.ts`.

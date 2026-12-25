@@ -64,7 +64,7 @@ flowchart LR
 
 ## Project link
 
-TODO: public link
+Public link: https://labside.vercel.app
 TODO: repository link, and make the repository public if the rules ask for it
 TODO: video link
 
