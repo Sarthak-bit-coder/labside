@@ -110,11 +110,10 @@ TODO: read this section and correct anything that does not match how you worked.
 | 0:00 | The step on the handout | "This lab says to stop when the blue-black color disappears. What if you can't see that?" |
 | 0:12 | Home page | "LabSide turns the handout into one step at a time, and turns color into sound." |
 | 0:22 | Open the Vitamin C test, Review stage | "This one is a saved example. With your own handout, AI splits it up, and plain code checks every step against the teacher's words." |
-| 0:42 | A step marked "Check this step" | "I changed 20 to 200 in this AI reply to test it. LabSide caught it and shows the teacher's sentence." |
+| 0:42 | A step marked "Check this step" | "In this AI reply, 20 was changed to 200 on purpose, as a test. LabSide caught it and shows the teacher's sentence." |
 | 0:55 | Bench mode, keyboard only | "I'm using only the keyboard. The safety warning stays with its step." |
-| 1:10 | Color Watch, sound on | Stay quiet and let the tone rise to "change detected." |
+| 1:07 | Color Watch, sound on | "This is a built-in animation, not a real camera. Listen." Then stay quiet and let the tone rise to "change detected." |
 | 1:35 | About page | "It's free, it has no accounts, and the camera picture never leaves the device." |
-| 1:48 | Home page | "LabSide doesn't replace your teacher. It helps you do the lab yourself." |
+| 1:45 | Home page | "LabSide doesn't replace your teacher. It helps you do the lab yourself." |
 
-To show "Check this step": use chatbot mode with the Vitamin C handout, and change 20 mL to 200 mL in the
-reply before you paste it. Say that you did, as the script does.
+The full shot list, setup steps and recording tips are in `submission/video.md`.

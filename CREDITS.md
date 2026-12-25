@@ -4,7 +4,7 @@
 
 - Claude (Anthropic), through Claude Code, wrote most of the code, tests and page text from the author's
   written specification, and helped with the plan and the design mockup. It also wrote the hackathon
-  write-up, took the screenshots and made the diagram in `submission/`.
+  write-up and video plan, took the screenshots and made the diagram in `submission/`.
 - The three sample handouts in `samples/*.txt` were written by Claude for this project.
   No science teacher has checked them yet.
   TODO: have a science teacher check them, and record who and when.
