@@ -25,8 +25,8 @@ checked against the handout by plain code. The student and teacher review it bef
   handout sentence and that its numbers, units, words and word order match. When a check fails, the
   student sees the teacher's own sentence, marked "Check this step." Sentences that no step uses are
   listed, not hidden.
-- **Three AI modes.** A small language model in the browser (Qwen2.5 1.5B, through WebLLM and WebGPU),
-  any chatbot by copy and paste, or saved examples. All three go through the same checks.
+- **Three ways to make a guide.** A small language model in the browser (Qwen2.5 1.5B, through WebLLM and
+  WebGPU), any chatbot by copy and paste, or saved examples, where no AI runs. All three go through the same checks.
 - **Color Watch.** No AI. It averages the pixels in the middle of the picture, corrects for the room's
   light using something white in view, converts to CIELAB (a color space built to match how people see
   differences), and measures how far the color has moved toward the target.
@@ -40,14 +40,14 @@ checked against the handout by plain code. The student and teacher review it bef
 
 ## Visual demonstration
 
-Take these four screenshots:
+The screenshots are in `submission/screenshots/`, with Bench mode at phone size as a fifth:
 
 1. Home page, with the handout beside the same step in LabSide.
 2. Review stage, with the teacher's sentence beside each step.
 3. Bench mode on step 4 of the Vitamin C test, with the safety warning showing.
 4. `/watch-test` showing "Change detected."
 
-Architecture diagram:
+Architecture diagram, also saved as `submission/architecture.png`:
 
 ```mermaid
 flowchart LR
@@ -94,8 +94,10 @@ TODO: add what happened when you tried it with real liquid.
 ## AI tools used
 
 - **To build it:** Claude (Anthropic), through Claude Code, wrote most of the code, tests, page text and
-  sample labs from the author's specification, and helped with the plan and the design.
-- **Inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser.
+  sample labs from the author's specification, helped with the plan and the design, and drafted this
+  write-up. It also wrote the saved example guides. They did not come from the on-device model.
+- **Inside it:** Qwen2.5 1.5B Instruct and SmolVLM 256M Instruct, both Apache 2.0, running in the browser
+  through WebLLM and Transformers.js.
 
 TODO: read this section and correct anything that does not match how you worked.
 
@@ -105,7 +107,7 @@ TODO: read this section and correct anything that does not match how you worked.
 |---|---|---|
 | 0:00 | The step on the handout | "This lab says to stop when the blue-black color disappears. What if you can't see that?" |
 | 0:12 | Home page | "LabSide turns the handout into one step at a time, and turns color into sound." |
-| 0:22 | Open the Vitamin C test, Review stage | "AI splits up the handout. Then plain code checks every step against the teacher's words." |
+| 0:22 | Open the Vitamin C test, Review stage | "This one is a saved example. With your own handout, AI splits it up, and plain code checks every step against the teacher's words." |
 | 0:42 | A step marked "Check this step" | "I changed 20 to 200 in this AI reply to test it. LabSide caught it and shows the teacher's sentence." |
 | 0:55 | Bench mode, keyboard only | "I'm using only the keyboard. The safety warning stays with its step." |
 | 1:10 | Color Watch, sound on | Stay quiet and let the tone rise to "change detected." |
