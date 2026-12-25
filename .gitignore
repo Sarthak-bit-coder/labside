@@ -8,3 +8,7 @@ playwright-report/
 
 .vercel
 .env*
+
+# Big video files. scripts/video rebuilds them.
+submission/video/raw/
+submission/video/*.mp4
