@@ -2,6 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 
 /** Lists the animations that start when a button is pressed, by where they start from and the text they move. */
 async function moves(page: Page, button: string) {
+  // Let the last screen's animations end first. On a slow computer one could still be starting and be counted here.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)));
   await page.evaluate(() => {
     const w = window as never as { moved: { from: string; text: string }[] };
     w.moved = [];

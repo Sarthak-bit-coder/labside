@@ -3,7 +3,6 @@ import { noProblems } from "./helpers";
 
 
 test("the simulated camera hears blue fade to colorless", async ({ page }) => {
-  test.setTimeout(40_000);
   await page.goto("/watch-test");
   await expect(page.getByRole("heading", { name: "Color Watch: blue" })).not.toBeFocused();
   await noProblems(page);

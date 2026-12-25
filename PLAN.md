@@ -1,14 +1,15 @@
 # LabSide plan
 
-Status: waiting for approval. No app code has been written yet.
+Status: the app is built and online at https://labside.vercel.app. Submitting is what is left.
 
-## Check before submitting: eligibility
+## Eligibility (checked on Devpost, 24 December 2026)
 
-A web search summary says the Devpost page asks for students only and also for
-entrants above the legal age of majority where they live. The Devpost pages refused
-an automated read, so this is not confirmed. Read the official rules and ask the
-organizer. Accessibility also appears there as a focus area, not clearly a track.
-The deadline, 12:00 AM Pacific on 27 December, is the night of 26 December.
+- Ages 13 and up, students only. Solo entries are allowed.
+- All countries except Devpost's standard exceptions: Brazil, Crimea, Cuba, Iran, North Korea, Quebec and Russia.
+- Minors need a parent or guardian's permission where required.
+- The project must be original work from the hackathon period, and must say how generative AI was used.
+- Accessibility is one of the five tracks. Every project is considered, so there is no separate entry.
+- The deadline, 12:00 AM Pacific on 27 December, is the night of 26 December.
 
 ## File layout
 
@@ -76,13 +77,13 @@ Bench mode only accepts a guide that has been through the checks.
 
 ## Schedule
 
-| When | Build steps |
-|---|---|
-| 22 December | 1 and 2: checks, color math, samples, Bench mode |
-| 23 December | 3 and 4: Color Watch, Review, Barriers. The demo is complete here |
-| 24 December | 5 and 6: chatbot mode, on-device AI, Describe |
-| 25 December | 7 and 9: Home, About, accessibility, README, deploy by evening |
-| 26 December | Testing, screenshots, video, write-up |
+| When | Build steps | Status |
+|---|---|---|
+| 22 December | 1 and 2: checks, color math, samples, Bench mode | Done |
+| 23 December | 3 and 4: Color Watch, Review, Barriers. The demo is complete here | Done |
+| 24 December | 5 and 6: chatbot mode, on-device AI, Describe | Done |
+| 25 December | 7 and 9: Home, About, accessibility, README, deploy by evening | Done, online on 24 December |
+| 26 December | Testing, screenshots, video, write-up | To do |
 
 ## Choices made unless you say otherwise
 

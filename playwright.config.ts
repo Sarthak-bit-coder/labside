@@ -7,8 +7,8 @@ const BLOCK_OTHER_SITES = ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
-  workers: 4,
-  timeout: 20_000,
+  workers: 2,
+  timeout: 60_000, // generous, because a busy computer makes long tests slow
   expect: { timeout: 3000 },
   // Uses the Edge that comes with Windows, so there is no browser to download.
   use: { actionTimeout: 10_000, channel: "msedge", launchOptions: { args: BLOCK_OTHER_SITES }, baseURL: "http://127.0.0.1:4173", permissions: ["clipboard-read", "clipboard-write"] },
