@@ -25,13 +25,13 @@ const ffmpeg = (...args) => run("ffmpeg", ["-v", "error", "-y", ...args]);
 const lengthOf = (file) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]));
 const marks = (shot) => JSON.parse(readFileSync(`${RAW}/shot-${shot}.json`, "utf8"));
 
-// 1. Narration. Your own raw/vo-01.wav is used when it exists, and the computer voice when it does not.
+// 1. Narration. Your own raw/vo-01.wav is used when it exists, and the AI voice when it does not.
 const lines = readFileSync(`${OUT}/narration.txt`, "utf8").trim().split(/\r?\n/);
-let computerVoice = false;
+let aiVoice = false;
 const voices = lines.map((text, i) => {
   const number = String(i + 1).padStart(2, "0");
   const own = existsSync(`${RAW}/vo-${number}.wav`);
-  computerVoice ||= !own;
+  aiVoice ||= !own;
   const file = `${RAW}/voice-${number}.wav`;
   const trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05";
   ffmpeg("-i", own ? `${RAW}/vo-${number}.wav` : `${RAW}/computer-${number}.wav`,
@@ -61,10 +61,10 @@ const shots = [
     ] },
   { shot: 6, parts: [[m6.start + 0.6, v7.seconds + 1.4]], says: [[v7, 0.7]] },
   { shot: 7, parts: [[m7.start, v8.seconds + 1.2]], says: [[v8, 0.5]] },
-  { cards: "end", seconds: 5, label: computerVoice ? "credit" : undefined, notes: [
+  { cards: "end", seconds: 5, label: aiVoice ? "credit" : undefined, notes: [
     [0.3, 2, ["[labside.vercel.app", "github.com/Sarthak-bit-coder/labside]"]],
-    [2, computerVoice ? 3.8 : 5, ["[Free, no accounts, runs in your browser.", "Built for AI for Humanity 2026.]"]],
-    ...(computerVoice ? [[3.8, 5, ["[Narration: computer voice]"]]] : []),
+    [2, aiVoice ? 3.8 : 5, ["[Free, no accounts, runs in your browser.", "Built for AI for Humanity 2026.]"]],
+    ...(aiVoice ? [[3.8, 5, ["[Narration: AI voice]"]]] : []),
   ] },
 ];
 
@@ -79,7 +79,7 @@ const total = clock + FADE;
 if (total >= 120) throw new Error(`The video would be ${total.toFixed(1)} seconds. It must stay under 120.`);
 
 // 3. Picture, one shot at a time.
-await drawLabels({ edited: { text: LABEL.edited }, watch: { text: LABEL.watch }, illustration: { text: LABEL.illustration }, credit: { text: "Narration: computer voice", left: 231, top: 838 } }, RAW);
+await drawLabels({ edited: { text: LABEL.edited }, watch: { text: LABEL.watch }, illustration: { text: LABEL.illustration }, credit: { text: "Narration: AI voice", left: 231, top: 838 } }, RAW);
 shots.forEach((s, i) => {
   const input = s.cards ? ["-framerate", "30", "-i", `${RAW}/${s.cards}/%04d.png`] : ["-i", `${RAW}/shot-${s.shot}.webm`];
   const steps = [];
@@ -140,4 +140,4 @@ ffmpeg(...parts, "-i", `${RAW}/mix.wav`, "-filter_complex", `${joins.join(";")};
 ffmpeg("-i", `${OUT}/labside-demo.mp4`, "-vf", `subtitles=${RAW}/burned.srt:force_style='FontName=Segoe UI Semibold,FontSize=13,BorderStyle=3,Outline=3,Shadow=0,OutlineColour=&H003A2612,BackColour=&H003A2612,MarginV=12'`,
   ...finish, "-c:a", "copy", `${OUT}/labside-demo-captioned.mp4`);
 writeFileSync(`${RAW}/timeline.json`, JSON.stringify(shots.map((s) => ({ shot: s.shot ?? s.cards, start: s.start, seconds: s.seconds })), null, 1));
-console.log(`labside-demo.mp4: ${total.toFixed(1)} seconds. Narration: ${computerVoice ? "computer voice" : "your recording"}.`);
+console.log(`labside-demo.mp4: ${total.toFixed(1)} seconds. Narration: ${aiVoice ? "AI voice" : "your recording"}.`);

@@ -6,7 +6,7 @@
   written specification, and helped with the plan and the design mockup. It also wrote the hackathon
   write-up and video plan, took the screenshots and made the diagram in `submission/`.
 - Claude also wrote the scripts in `scripts/video/` that film, draw and join the demo video.
-  Its narration is Windows' built-in computer voice, unless the author records their own.
+  Its narration is an AI voice (Kokoro), not a real person.
 - The three sample handouts in `samples/*.txt` were written by Claude for this project.
   No science teacher has checked them yet.
   TODO: have a science teacher check them, and record who and when.
@@ -26,7 +26,7 @@
 - FFmpeg (GPL 3.0, the Gyan.dev build): joins the picture, sound and captions
 - Blender 4.2 LTS (GPL): draws the title card, the illustration and the end card
 - Playwright and Microsoft Edge: film the live site
-- Windows speech (`System.Speech`, Microsoft Zira): the computer voice
+- Kokoro-82M, hexgrad (Apache 2.0), in the ONNX build from onnx-community, run by `kokoro-js` (Apache 2.0): the AI voice
 
 ## AI models
 

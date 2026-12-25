@@ -16,7 +16,7 @@ npm run video
 |---|---|---|
 | Film | `capture.mjs` | The seven shots. Add shot numbers to film only some. |
 | Tone | `tone.mjs` | The Color Watch sound for shot 5. `assemble.mjs` runs it for you. |
-| Voice | `speak.ps1` | `narration.txt` read by Windows' computer voice |
+| Voice | `voice/speak.mjs` | `narration.txt` read by Kokoro, a free AI voice. The first run downloads about 330 MB. |
 | Cards | `cards.mjs` | The three Blender cards |
 | Join | `assemble.mjs` | `labside-demo.mp4`, a copy with captions in the picture, and `labside-demo.en.srt` |
 
@@ -26,7 +26,7 @@ The videos and recordings are too big for git, so the scripts rebuild them.
 
 Save each line of `narration.txt` as `raw/vo-01.wav` to `raw/vo-08.wav`, then run
 `node scripts/video/assemble.mjs`. The shots change length to fit. When all eight are there, the end
-card no longer says "Narration: computer voice."
+card no longer says "Narration: AI voice."
 
 - Wear headphones, and sit in a quiet room with the microphone about 15 cm away.
 - Read each line twice and keep the better one.

@@ -1,0 +1,9 @@
+{
+  "name": "labside-video-voice",
+  "private": true,
+  "type": "module",
+  "description": "The AI voice for the demo video. Kept apart so the LabSide site never includes it.",
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}

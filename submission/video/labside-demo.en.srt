@@ -4,102 +4,102 @@
 one step at a time]
 
 2
-00:00:04,300 --> 00:00:07,919
+00:00:04,300 --> 00:00:07,398
 This lab says to stop when the blue-black
 color disappears.
 
 3
-00:00:07,919 --> 00:00:10,003
+00:00:07,398 --> 00:00:09,241
 What if you can't see that?
 
 4
-00:00:10,403 --> 00:00:15,809
+00:00:09,641 --> 00:00:14,797
 LabSide turns the handout into one step at
 a time, and turns color into sound.
 
 5
-00:00:16,400 --> 00:00:18,324
+00:00:15,400 --> 00:00:17,180
 This one is a saved example.
 
 6
-00:00:18,324 --> 00:00:21,967
+00:00:17,180 --> 00:00:20,551
 With your own handout, AI splits it up,
 and plain code
 
 7
-00:00:21,967 --> 00:00:25,459
+00:00:20,551 --> 00:00:23,812
 checks every step against the teacher's
 words.
 
 8
-00:00:25,867 --> 00:00:27,767
+00:00:24,200 --> 00:00:26,100
 [Edited on purpose: 20 mL → 200 mL]
 
 9
-00:00:27,867 --> 00:00:32,652
+00:00:26,200 --> 00:00:30,597
 In this AI reply, 20 was changed to 200 on
 purpose, as a test.
 
 10
-00:00:32,652 --> 00:00:36,975
+00:00:30,597 --> 00:00:34,601
 LabSide caught it and shows the teacher's
 sentence.
 
 11
-00:00:37,567 --> 00:00:39,381
+00:00:35,200 --> 00:00:36,787
 I'm using only the keyboard.
 
 12
-00:00:39,381 --> 00:00:42,308
+00:00:36,787 --> 00:00:39,397
 The safety warning stays with its step.
 
 13
-00:00:45,000 --> 00:00:50,400
+00:00:42,633 --> 00:00:48,033
 [Illustration: as a color fades,
 a tone rises]
 
 14
-00:00:50,900 --> 00:00:54,830
+00:00:48,533 --> 00:00:51,563
 This is a built-in animation, not a real
 camera.
 
 15
-00:00:54,830 --> 00:00:55,816
+00:00:51,563 --> 00:00:52,414
 Listen.
 
 16
-00:00:56,116 --> 00:01:09,922
+00:00:52,714 --> 00:01:06,520
 [Built-in animation, not a real camera]
 [Tone rises]
 
 17
-00:01:10,022 --> 00:01:12,222
+00:01:06,620 --> 00:01:08,820
 [Three beeps]
 [On screen: Change detected]
 
 18
-00:01:13,033 --> 00:01:18,375
+00:01:09,633 --> 00:01:14,343
 It's free, it has no accounts, and the
 camera picture never leaves the device.
 
 19
-00:01:18,867 --> 00:01:21,382
+00:01:14,833 --> 00:01:16,925
 LabSide doesn't replace your teacher.
 
 20
-00:01:21,382 --> 00:01:24,026
+00:01:16,925 --> 00:01:19,190
 It helps you do the lab yourself.
 
 21
-00:01:24,333 --> 00:01:26,033
+00:01:19,500 --> 00:01:21,200
 [labside.vercel.app
 github.com/Sarthak-bit-coder/labside]
 
 22
-00:01:26,033 --> 00:01:27,833
+00:01:21,200 --> 00:01:23,000
 [Free, no accounts, runs in your browser.
 Built for AI for Humanity 2026.]
 
 23
-00:01:27,833 --> 00:01:29,033
-[Narration: computer voice]
+00:01:23,000 --> 00:01:24,200
+[Narration: AI voice]

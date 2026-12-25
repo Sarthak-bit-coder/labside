@@ -30,7 +30,7 @@ How this video was made
 - In the "caught mistake" shot, 20 mL was changed to 200 mL on purpose, as a test.
 - The beaker drawing marked "Illustration" and the title and end cards were made in Blender.
 - Browsers can't record their own audio this way, so the Color Watch tone was rebuilt from the app's pitch formula and the readings logged while filming.
-- The narration is Windows' built-in computer voice.
+- The narration is an AI voice (Kokoro), not a real person.
 
 AI use: Claude, an AI assistant, wrote most of the site's code, the sample labs and the scripts that made this video. A high school student planned and directed the project.
 
